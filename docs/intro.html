@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFG1 in plain language</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fbf9f2; color: #1a302f; font: 19px/1.65 Georgia, serif; }
+    main { width: min(680px, 90%); margin: 3rem auto; }
+    h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.08; margin: 1rem 0; }
+    h2 { font-size: 1.45rem; margin: 1.7rem 0 .4rem; }
+    p { margin: 0 0 1rem; }
+    a { color: #106259; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #ac4026; outline-offset: 4px; }
+    aside { background: #eaf0e7; border-left: 3px solid #106259; padding: 1rem; margin: 1.5rem 0; }
+    nav { border-top: 1px solid #c8cfc4; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CFG1 in plain language</h1>
+  <p>Can two different sets of rules produce exactly the same strings? One string can prove they differ. Proving they agree means accounting for every possible string, even when there are infinitely many.</p>
+  <h2>What are these rules?</h2>
+  <p>Think of a grammar as a recipe for making strings of letters. One recipe starts with an empty string and repeatedly adds two <code>a</code>s at the end. Another adds one <code>a</code> on each side. Both make exactly the strings with an even number of <code>a</code>s. A grammar is called unambiguous when every string it makes has just one derivation.</p>
+  <h2>What did we find?</h2>
+  <p>We proved that a computer can always settle the question for unambiguous linear grammars in the stated rule form. In a linear grammar, each step leaves at most one part still to be expanded. We also checked ways to compare certain branching grammars, where a rule can leave several parts to expand.</p>
+  <h2>What are the 50 Lean files?</h2>
+  <p>Lean checks mathematical proofs step by step. The project uses 50 Lean modules to record the definitions, build the proofs, and check examples. One example certifies that two recursive rule sets agree on every string. A small rule change then gives a string that only one of them can make.</p>
+  <aside><strong>The open question.</strong> Can a computer always decide whether any two unambiguous context-free grammars agree? The project settles special cases of that question.</aside>
+  <nav aria-label="Read more">
+    <a href="./">Read the interactive explainer</a>
+    <a href="https://github.com/Spacedust9016/CFG1/tree/main/lean">Browse the Lean files</a>
+  </nav>
+</main>
+</body>
+</html>

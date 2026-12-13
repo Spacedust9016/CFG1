@@ -1,6 +1,6 @@
 [![When do two grammars agree? Open the interactive explainer](docs/paper.svg)](https://spacedust9016.github.io/CFG1/)
 
-**[Read the interactive explainer ↗](https://spacedust9016.github.io/CFG1/)** · [Try the grammar](https://spacedust9016.github.io/CFG1/#example) · [Roadmap](https://spacedust9016.github.io/CFG1/#roadmap) · [Verify locally](#verify-locally)
+**[Start with the plain-language intro](https://spacedust9016.github.io/CFG1/intro.html)** · **[Read the interactive explainer ↗](https://spacedust9016.github.io/CFG1/)** · [Try the grammar](https://spacedust9016.github.io/CFG1/#example) · [Roadmap](https://spacedust9016.github.io/CFG1/#roadmap) · [Verify locally](#verify-locally)
 
 # CFG1 · Finite proofs for recursive grammars
 
