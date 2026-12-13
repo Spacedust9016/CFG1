@@ -1,5 +1,7 @@
 # Recursive branching, finite bases and guarded proofs
 
+[Infinite paths and block proofs](ESCAPE.md) gives an exact criterion for failure and further positive cases for grammars of arbitrary size.
+
 [The follow-up on compression](COMPRESSION.md) proves additional cases of the implication below, including the comparison of two individual starts with three nonterminals in total.
 
 **Status.** The general decision problem remains unresolved here. The main new results are an exact description of equivalence for arbitrary branching in Greibach form, a finite proof system for positive instances, and a terminating algorithm for one family with mutually recursive variables. The examples include proofs that ordinary polynomial consequences alone miss some true identities. No claim of publication priority is made.

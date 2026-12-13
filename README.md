@@ -13,6 +13,10 @@ CFG1 explores whether we can replace infinitely many word comparisons with a fin
 >
 > **Still open here** — Can every true comparison in an arbitrary recursive branching grammar be compressed this way?
 
+### What would a counterexample look like?
+
+A stack growing forever is easy to produce. The harder question is whether it can keep producing obligations that earlier comparisons cannot explain. [The infinite-path theorem](docs/ESCAPE.md) gives an exact criterion for failure in any branching grammar. [See the example in the explainer](https://spacedust9016.github.io/CFG1/#escape).
+
 ## What the proofs cover
 
 The branching results use rules of the form **X → a X₁ … Xₖ**. Each step emits one terminal, then pushes any finite number of symbols, including zero. The proofs count parses modulo two. For an unambiguous start, each word has zero or one parse, so parity records membership exactly. With ambiguity, two parses can cancel.
@@ -24,6 +28,9 @@ The branching results use rules of the form **X → a X₁ … Xₖ**. Each step
 | Finite splitting family of size *m* | At most *m² + m + 1* certificate rows for a true comparison | [Compression](lean/Compression.lean) |
 | Pairwise commuting series, including unary alphabets | A finite basis for all parity identities | [Commuting](lean/Commuting.lean) |
 | Two nonterminals, arbitrary stacks | Finite basis and compression | [Three](lean/Three.lean) |
+| Each letter fixes the number of children | Compression for all stack pairs, with any number of symbols and alternatives | [Synchronous](lean/Synchronous.lean) |
+| Trees and forests with private leaves | Compression even when the singleton prefix test fails | [BlockForest](lean/BlockForest.lean) |
+| All branching grammars | Equivalent proof conditions and an exact description of failure | [Delay](lean/Delay.lean) · [Escape](lean/Escape.lean) |
 | Three nonterminals, single starts | Compression and a decision procedure under unambiguity | [Three](lean/Three.lean) |
 
 **Why three?** Suppose the starts X and Y agree. Then X, Y and Z can all be expressed using just Y and Z. The [two-generator theorem](lean/Generated.lean) supplies a finite basis. This argument guarantees a certificate exists in the equal case. The search itself never receives the assumption that X and Y agree.
@@ -34,6 +41,7 @@ The branching results use rules of the form **X → a X₁ … Xₖ**. Each step
 - [Recursive branching](docs/RECURSION.md) follows the move from a single recursive call to several children.
 - [Finite bases](docs/BASIS.md) connects polynomial identities to guarded proofs.
 - [Compression](docs/COMPRESSION.md) lists precise hypotheses, Lean theorem names and remaining questions.
+- [Infinite paths and block proofs](docs/ESCAPE.md) explains the new criterion, left cancellation and the forest family.
 
 The [roadmap](https://spacedust9016.github.io/CFG1/#roadmap) connects these results to the general conjecture. The [earlier linear report](https://spacedust9016.github.io/CFG1/Research.html) remains available as a historical snapshot.
 
@@ -47,6 +55,6 @@ cd CFG1
 python verify.py
 ```
 
-If Lean is outside your PATH, run `python verify.py --lean /path/to/lean`. The [verifier](verify.py) compiles all **50 Lean modules** in a temporary directory and runs **four Python test suites**. The [experiments](experiments/) illustrate the algorithms. The proofs live in [lean/](lean/).
+If Lean is outside your PATH, run `python verify.py --lean /path/to/lean`. The [verifier](verify.py) compiles all **59 Lean modules** in a temporary directory and runs **four Python test suites**. The [experiments](experiments/) illustrate the algorithms. The proofs live in [lean/](lean/).
 
 For offline reading, open [docs/index.html](docs/index.html) in a browser. The diagrams and interactive examples are embedded in the file.

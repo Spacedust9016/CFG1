@@ -14,7 +14,8 @@ MODULES = (
     "Closure Adjoin Strict Guard Forest Shift GuardDemo Bridge "
     "GuardSearch Cancel Pieces Factors Compression Probes ProbeCheck ProbeExample "
     "FactorLimit Leading Dickson Commuting Division FreeChange FreePair Generated "
-    "Three RecoveredTwo "
+    "Three RecoveredTwo ReplayGuard Block Separate Interpolate Synchronous "
+    "Delay DerivativeGuard Escape BlockForest "
 ).split()
 TESTS = ("linear", "balanced", "branch", "guard")
 

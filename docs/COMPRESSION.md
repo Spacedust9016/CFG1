@@ -1,5 +1,7 @@
 # When does a grammar identity have a finite guarded proof?
 
+[Infinite paths and block proofs](ESCAPE.md) gives an exact criterion for failure and further positive cases for grammars of arbitrary size.
+
 **The universal implication is still unresolved here.** The Lean developments below prove it for several classes, including every comparison of two single start variables in a joint grammar with **three nonterminals total** and any finite alphabet. No restriction on branching, productivity or shared first letters is needed for this result.
 
 ## Scope and results
