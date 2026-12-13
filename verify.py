@@ -9,14 +9,23 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 MODULES = (
     "Cutoff Grammar Linear Bound Unmarked Feedback GeneralLinear Barrier "
-    "Lift Instance Nested Compare Branch Predict Trees Recover Dual Replay Limit Search"
+    "Lift Instance Nested Compare Branch Predict Trees Recover "
+    "Dual Replay Limit Search Expose Reduce Quotient SplitChoice "
+    "Closure Adjoin Strict Guard Forest Shift GuardDemo Bridge "
+    "GuardSearch Cancel Pieces Factors Compression Probes ProbeCheck ProbeExample "
+    "FactorLimit Leading Dickson Commuting Division FreeChange FreePair Generated "
+    "Three RecoveredTwo "
 ).split()
+TESTS = ("linear", "balanced", "branch", "guard")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean 4.19.0 executable")
     args = parser.parse_args()
+    sources = {p.stem for p in (ROOT / "lean").glob("*.lean")}
+    if set(MODULES) != sources or len(MODULES) != len(sources):
+        raise SystemExit(f"Check the Lean module list in verify.py. Difference: {sources ^ set(MODULES)}")
     subprocess.run([args.lean, "--version"], check=True, cwd=ROOT)
     with TemporaryDirectory() as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
@@ -31,10 +40,10 @@ def main():
             check.check_returncode()
             if "sorryAx" in check.stdout or "declaration uses 'sorry'" in check.stdout:
                 raise SystemExit(f"Admitted proof in {name}")
-    for test in ("linear", "balanced", "branch"):
+    for test in TESTS:
         subprocess.run([sys.executable, "-B", f"test_{test}.py"],
                        cwd=ROOT / "experiments", check=True)
-    print(f"Passed {len(MODULES)} Lean modules and 3 Python test suites.")
+    print(f"Passed {len(MODULES)} Lean modules and {len(TESTS)} Python test suites.")
 
 
 if __name__ == "__main__":

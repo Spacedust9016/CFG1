@@ -163,7 +163,7 @@ theorem pos_iff (G : Grammar N A) (s t : List N) (abc : List A) (p : Pool N) :
   · rintro ⟨c,h⟩;exact pos_complete G s t abc p c h
 
 /-- Find a hit, given only a proof (erased at run time) that one exists. -/
-private def seek (p : Nat → Bool) (h : ∃ k, p k = true) (n : Nat)
+def seek (p : Nat → Bool) (h : ∃ k, p k = true) (n : Nat)
     (hn : n ≤ Classical.choose h) :
     {k : Nat // p k = true} :=
   if e : p n = true then ⟨n,e⟩

@@ -1,6 +1,8 @@
 # Equivalence of unambiguous linear grammars
 
-**Latest work on mutually recursive branching** is in [RECURSION.md](RECURSION.md). It includes the proof checker, the recover-and-replay decision theorem, an explicit counterexample to dropping a hypothesis, and a conditional search theorem for the full branching rule format.
+The [finite compression results](COMPRESSION.md) extend the project to recursive branching.
+
+**Earlier work on mutually recursive branching** is in [RECURSION.md](RECURSION.md). It includes the proof checker, the recover-and-replay decision theorem, an explicit counterexample to dropping a hypothesis, and a conditional search theorem for the full branching rule format.
 
 **Status.** The unrestricted problem for unambiguous context-free grammars is unresolved by this work. The verified result here is a decision procedure for the linear case in the rule form below. The proof does not assume a visible midpoint, equal output lengths, determinism, or a bound on recursion depth. I have not established publication priority.
 

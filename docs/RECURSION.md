@@ -1,5 +1,7 @@
 # Recursive branching without a fixed subtree
 
+[Guarded proofs](BASIS.md) and [finite compression](COMPRESSION.md) continue the argument below. They establish several cases of the completeness question in Section 3.
+
 **The general equivalence problem is still open in this work.** The new results apply to grammars in Greibach form. They let both children be recursive, use arbitrary stack lengths, and impose no matching convention on the letters.
 
 ## Results

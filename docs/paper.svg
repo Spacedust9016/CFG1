@@ -1,0 +1,50 @@
+<svg viewBox="0 0 1200 420" width="1200" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">When do two grammars agree?</title>
+<desc id="desc">The CFG1 interactive explainer. Two distinct parses meet at the word aabbb.</desc>
+<rect width="1200" height="420" fill="#fbf9f2"/>
+<path d="M0 4H1200" stroke="#13635c" stroke-width="8"/>
+<g fill="#1a302f" font-family="Georgia,serif">
+<text x="50" y="67" fill="#13635c" font-family="Consolas,monospace" font-size="16" letter-spacing="2.3">CFG1   /   FORMAL LANGUAGES   +   LEAN 4</text>
+<text x="47" y="167" font-size="78" letter-spacing="-2">When do two</text>
+<text x="47" y="248" font-size="78" letter-spacing="-2">grammars <tspan font-style="italic" fill="#b34027">agree?</tspan></text>
+<text x="51" y="300" font-size="25">Finite proofs for recursive grammars</text>
+<path d="M51 330H632" stroke="#b7beb1"/>
+<text x="51" y="379" font-size="22" font-family="Arial,sans-serif" font-weight="bold" fill="#13635c">Open the interactive explainer  ↗</text>
+</g>
+<g transform="translate(705 21) scale(.92)">
+<defs><pattern id="d2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.85" fill="#768a7c" fill-opacity=".29"/></pattern></defs><rect x="0" y="0" width="496" height="412" fill="url(#d2)" /><path d="M4 206H492" stroke="#9da39b" stroke-dasharray="3 5"/>
+<path data-turn="1" d="M248 26 C248 125.00000000000001 84 106.99999999999999 84 206" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="1" d="M248 26 C248 57.900000000000006 224 52.099999999999994 224 84" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="1" d="M248 26 C248 89.80000000000001 412 78.19999999999999 412 142" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M224 84 C224 151.10000000000002 166 138.89999999999998 166 206" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M224 84 C224 115.9 248 110.1 248 142" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M224 84 C224 115.9 330 110.1 330 142" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="3" d="M248 142 C248 177.2 248 170.8 248 206" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="4" d="M330 142 C330 177.2 330 170.8 330 206" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="5" d="M412 142 C412 177.2 412 170.8 412 206" stroke="#13635c" fill="none" stroke-width="2.15"/>
+<path data-turn="1" d="M248 386 C248 287 84 305 84 206" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="1" d="M248 386 C248 354.1 293 359.9 293 328" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M293 328 C293 260.9 166 273.1 166 206" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M293 328 C293 296.1 248 301.9 248 270" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M293 328 C293 296.1 330 301.9 330 270" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="2" d="M293 328 C293 296.1 412 301.9 412 270" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="3" d="M248 270 C248 234.8 248 241.2 248 206" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="4" d="M330 270 C330 234.8 330 241.2 330 206" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<path data-turn="5" d="M412 270 C412 234.8 412 241.2 412 206" stroke="#b34027" fill="none" stroke-width="2.15"/>
+<g data-turn="0"><circle cx="248" cy="26" r="20" fill="#13635c" stroke="#13635c" stroke-width="1.7"/><text x="248" y="33" fill="#fbf9f2" font-size="22" font-style="italic" font-family="Georgia,serif" text-anchor="middle">X</text></g>
+<g data-turn="1"><circle cx="224" cy="84" r="15" fill="#fbf9f2" stroke="#13635c" stroke-width="1.7"/><text x="224" y="90" fill="#13635c" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">X</text></g>
+<g data-turn="2"><circle cx="248" cy="142" r="15" fill="#fbf9f2" stroke="#13635c" stroke-width="1.7"/><text x="248" y="148" fill="#13635c" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">X</text></g>
+<g data-turn="2"><circle cx="330" cy="142" r="15" fill="#fbf9f2" stroke="#13635c" stroke-width="1.7"/><text x="330" y="148" fill="#13635c" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">X</text></g>
+<g data-turn="1"><circle cx="412" cy="142" r="15" fill="#fbf9f2" stroke="#13635c" stroke-width="1.7"/><text x="412" y="148" fill="#13635c" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">X</text></g>
+<g data-turn="0"><circle cx="248" cy="386" r="20" fill="#b34027" stroke="#b34027" stroke-width="1.7"/><text x="248" y="393" fill="#fbf9f2" font-size="22" font-style="italic" font-family="Georgia,serif" text-anchor="middle">Y</text></g>
+<g data-turn="1"><circle cx="293" cy="328" r="15" fill="#fbf9f2" stroke="#b34027" stroke-width="1.7"/><text x="293" y="334" fill="#b34027" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">T</text></g>
+<g data-turn="2"><circle cx="248" cy="270" r="15" fill="#fbf9f2" stroke="#b34027" stroke-width="1.7"/><text x="248" y="276" fill="#b34027" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">Y</text></g>
+<g data-turn="2"><circle cx="330" cy="270" r="15" fill="#fbf9f2" stroke="#b34027" stroke-width="1.7"/><text x="330" y="276" fill="#b34027" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">Y</text></g>
+<g data-turn="2"><circle cx="412" cy="270" r="15" fill="#fbf9f2" stroke="#b34027" stroke-width="1.7"/><text x="412" y="276" fill="#b34027" font-size="17" font-style="italic" font-family="Georgia,serif" text-anchor="middle">Y</text></g>
+<g data-turn="1"><circle cx="84" cy="206" r="22" fill="#1a302f" stroke="#1a302f" stroke-width="1.7"/><text x="84" y="214" fill="#fbf9f2" font-size="28" font-style="italic" font-family="Georgia,serif" text-anchor="middle">a</text></g>
+<g data-turn="2"><circle cx="166" cy="206" r="22" fill="#1a302f" stroke="#1a302f" stroke-width="1.7"/><text x="166" y="214" fill="#fbf9f2" font-size="28" font-style="italic" font-family="Georgia,serif" text-anchor="middle">a</text></g>
+<g data-turn="3"><circle cx="248" cy="206" r="22" fill="#1a302f" stroke="#1a302f" stroke-width="1.7"/><text x="248" y="214" fill="#fbf9f2" font-size="28" font-style="italic" font-family="Georgia,serif" text-anchor="middle">b</text></g>
+<g data-turn="4"><circle cx="330" cy="206" r="22" fill="#1a302f" stroke="#1a302f" stroke-width="1.7"/><text x="330" y="214" fill="#fbf9f2" font-size="28" font-style="italic" font-family="Georgia,serif" text-anchor="middle">b</text></g>
+<g data-turn="5"><circle cx="412" cy="206" r="22" fill="#1a302f" stroke="#1a302f" stroke-width="1.7"/><text x="412" y="214" fill="#fbf9f2" font-size="28" font-style="italic" font-family="Georgia,serif" text-anchor="middle">b</text></g>
+<g font-family="Consolas,monospace" font-size="12" letter-spacing="1.6"><text x="18" y="31" fill="#13635c">01 / TREE X</text><text x="18" y="391" fill="#b34027">02 / TREE Y</text></g>
+</g></svg>
