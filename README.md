@@ -1,6 +1,6 @@
 # CFG1 · When do two grammars agree?
 
-[**Interactive report**](docs/Research.html) · [**Main theorem**](lean/GeneralLinear.lean) · [**Proof guide**](docs/LINEAR.md) · [**Recursive branching**](docs/RECURSION.md)
+[**Read the research report**](https://spacedust9016.github.io/CFG1/) · [**Main theorem**](lean/GeneralLinear.lean) · [**Proof guide**](docs/LINEAR.md) · [**Recursive branching**](docs/RECURSION.md)
 
 Can we decide whether two grammars generate exactly the same words, given that each accepted word has a unique parse? This repository gives a **Lean 4 decision procedure for unambiguous linear grammars** in the rule form below. The proof keeps the order of letters and requires no marker in the middle of a word.
 
@@ -22,7 +22,7 @@ U → b | aUcb
 
 Both generate $a^n(bc)^n$ for $n \geq 0$. The second puts one **b** in its base rule. Changing the last rule to $U \to aUbc$ makes the first disagreement appear at length six. The first grammar generates `aabcbc`, while the changed grammar generates `aabbcc`.
 
-Try that change in the [interactive report](docs/Research.html). On GitHub, open the file, select **Download raw file**, and open the saved HTML in a browser. It works offline and includes a proof viewer, a witness-bound calculator, and a downloadable source snapshot.
+Try that change in the [live interactive report](https://spacedust9016.github.io/CFG1/). You can also download the [HTML source](docs/Research.html) and open it locally. It works offline and includes a proof viewer, a witness-bound calculator, and a downloadable source snapshot.
 
 <br clear="right">
 
