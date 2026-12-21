@@ -20,15 +20,12 @@
 <body>
 <main>
   <h1>CFG1 in plain language</h1>
-  <p>CFG1 is Astra’s submission to a model benchmark on grammar equivalence.</p>
-  <p>Can two different sets of rules produce exactly the same strings? One string can prove they differ. Proving they agree means accounting for every possible string, even when there are infinitely many.</p>
-  <h2>What are these rules?</h2>
-  <p>Think of a grammar as a recipe for making strings of letters. One recipe starts with an empty string and repeatedly adds two <code>a</code>s at the end. Another adds one <code>a</code> on each side. Both make exactly the strings with an even number of <code>a</code>s. A grammar is called unambiguous when every string it makes has just one parse tree.</p>
-  <h2>What did we find?</h2>
-  <p>A linear grammar leaves at most one part to expand at each step. Astra’s Lean proof gives a finite comparison for the linear rules in the <a href="./#series">explainer</a>, even when the word has no marker showing where its two sides meet. It assumes each grammar is unambiguous. The conversion from other linear rules is explained separately in writing.</p>
-  <h2>What are the 59 Lean files?</h2>
-  <p>Lean checks mathematical proofs step by step. The project uses 59 Lean modules to record the definitions, build the proofs, and check examples. One example certifies that two recursive rule sets agree on every string. A small rule change then gives a string that only one of them can make.</p>
-  <aside><strong>The open question.</strong> Can a computer always decide whether any two unambiguous context-free grammars agree? The project settles special cases of that question.</aside>
+  <p>Can two sets of rules produce exactly the same words? Assume each word has at most one parse under each set of rules.</p>
+  <h2>Linear grammars</h2>
+  <p>Each step leaves at most one symbol to expand. For the <a href="./#results">rules covered by the proof</a>, a finite test decides whether the languages agree. The words need no marker showing where their two sides meet.</p>
+  <h2>Three nonterminals</h2>
+  <p>A step can leave several symbols to expand. When the two starts share a grammar with <a href="./#proof">three nonterminals in total</a> and every rule reads one letter, the comparison can still be decided.</p>
+  <aside>The general branching question remains open.</aside>
   <nav aria-label="Read more">
     <a href="./">Read the interactive explainer</a>
     <a href="https://github.com/Spacedust9016/CFG1/tree/main/lean">Browse the Lean files</a>

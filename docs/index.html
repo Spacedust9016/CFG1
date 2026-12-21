@@ -200,18 +200,18 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <a class="skip" href="#paper">Skip to explainer</a><div id="progress" aria-hidden="true"></div>
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="CFG1 home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 28L18 7L31 28M18 7V28" fill="none" stroke="#13635c" stroke-width="2"/><g fill="#13635c"><circle cx="18" cy="7" r="5"/><circle cx="5" cy="28" r="4"/><circle cx="31" cy="28" r="4"/></g><circle cx="18" cy="28" r="4" fill="#b34027"/></svg>CFG1<span>Formal languages</span></a>
-<nav class="links" aria-label="Main"><a href="#results">Results</a><a href="#proof">Proof</a><a href="#roadmap">Roadmap</a>
+<nav class="links" aria-label="Main"><a href="#results">Linear</a><a href="#proof">Branching</a><a href="#roadmap">Open question</a>
 <a class="git" href="https://github.com/Spacedust9016/CFG1">GitHub <span aria-hidden="true">↗</span></a>
 <button type="button" class="icon nojs" id="print" title="Print or save as PDF" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></button>
 </nav></div></header>
 <main class="wrap" id="paper">
 <div class="hero">
 <div>
-<div class="eyebrow">Astra &nbsp;/&nbsp; Grammar equivalence</div>
+<div class="eyebrow">Grammar equivalence &nbsp;/&nbsp; Two results</div>
 <h1>When do two<br>grammars <em>agree?</em></h1>
 <p class="deck">One word can show that two grammars differ. What would it take to prove that they agree on <em>every</em> word?</p>
-<div class="actions"><a class="btn" href="#results">Explore results <span aria-hidden="true">↓</span></a><a class="linkbtn" href="#example">Try the example <span aria-hidden="true">↘</span></a></div>
-<p class="meta" style="display:block">CFG1 is Astra’s submission to a model benchmark on grammar equivalence.</p>
+<div class="actions"><a class="btn" href="#results">Read the two results <span aria-hidden="true">↓</span></a><a class="linkbtn" href="#example">Try the example <span aria-hidden="true">↘</span></a></div>
+
 </div>
 <figure class="plate">
 <svg id="parse" viewBox="0 0 496 412" role="img" aria-labelledby="figtitle figdesc">
@@ -255,49 +255,37 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <figcaption><span><span class="num">Fig. 01</span>Two parses of <code>aabbb</code></span><span class="controls nojs"><button type="button" id="trace" aria-controls="parse"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M3 1L12 7 3 13Z" fill="currentColor"/></svg><span>Trace parses</span></button></span></figcaption>
 </figure>
 </div>
-<div class="summary" aria-label="Main conclusions">
-<div><span class="tag">Proved in Lean</span><p>For the branching rules below, we can decide whether two unambiguous starts agree when the grammar has <strong>three nonterminals in total</strong>.</p></div>
-<div><span class="tag open">Open conjecture</span><p>Does <strong>every</strong> equality of unambiguous context-free grammars in that form admit a finite proof whose recursive steps always make progress?</p></div>
-</div>
 <div class="layout">
 <nav class="rail" aria-label="Contents">
 <p class="smallcap">On this page</p>
-<a href="#results"><b>01</b>Results</a>
-<a href="#example"><b>02</b>A working example</a>
-<a href="#series"><b>03</b>From words to series</a>
-<a href="#guard"><b>04</b>Guarded proofs</a>
-<a href="#proof"><b>05</b>Three variables</a>
-<a href="#limits"><b>06</b>Limits</a>
-<a href="#reproduce"><b>07</b>Reproduction</a>
-<a href="#roadmap"><b>08</b>Roadmap</a>
-<a class="older" href="Research.html">Earlier linear report ↗</a>
+<a href="#results">Linear grammars</a>
+<a href="#proof">Three nonterminals</a>
+<a href="#example">Example</a>
+<a href="#roadmap">Open question</a>
 <select aria-label="Jump to a section" id="jump"><option value="top">Contents</option></select>
 </nav>
 <article>
 <section id="results">
-<p class="kicker">01 &nbsp; / &nbsp; Results</p>
-<h2>What we can prove</h2>
-<p>Each start must give at most one parse per word. We search for a word that distinguishes the starts and, in parallel, a finite proof that they agree. The search always finishes in the cases where we can prove that every true equality has such a proof.</p>
-<p class="note">A branching rule <span class="math">X → a X₁ ⋯ Xₖ</span> reads one letter and pushes zero or more symbols. We count nonterminals across both starts together. The linear case uses separate rules.</p>
-<table class="table">
-<thead><tr><th>Setting</th><th>What the proof establishes</th><th style="text-align:right">Status</th></tr></thead>
-<tbody>
-<tr><td><a href="#proof">Three nonterminals</a></td><td>Any two single-variable starts admit a decision procedure under the unambiguity promise.</td><td>Proved</td></tr>
-<tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L34">Two nonterminals</a></td><td>All stack-polynomial identities have a finite basis. The starts can be arbitrary stacks.</td><td>Proved</td></tr>
-<tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Commuting.lean#L83">One terminal</a></td><td>Compression holds for any number of nonterminals, even with nonlinear recursion.</td><td>Proved</td></tr>
-<tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">Linear grammars</a></td><td>A computable bound on the shortest distinguishing word gives a finite test.</td><td>Proved</td></tr>
-<tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Compression.lean#L90">Splitting factors</a></td><td>Under the splitting hypotheses, <i>m</i> factors suffice for a proof with at most <i>m² + m + 1</i> rows.</td><td>Conditional</td></tr>
-<tr><td><a href="#blocks">Fixed arity per letter</a></td><td>A letter may allow many rules. If they all push the same number of children across the grammar, every true stack comparison compresses.</td><td>Proved</td></tr>
-<tr><td><a href="#escape">Infinite paths</a></td><td>For any grammar, a true identity fails to compress exactly when it has an escaping path.</td><td>Proved</td></tr>
-<tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">General branching</a></td><td>Checking a proposed proof is sound. A finite proof may still be missing for some equal pair.</td><td>Open</td></tr>
-</tbody></table>
-<p class="sans">See the <a href="#references">related work</a> and the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">detailed theorem guide</a>.</p>
+<p class="kicker" id="series">01 &nbsp; / &nbsp; Linear grammars</p>
+<h2>Comparing words without a marker</h2>
+<p>Two grammars can produce <code>ab</code> in different ways. One uses <i>S → aT, T → b</i>. The other uses <i>R → Ub, U → a</i>. Marking the position before the last rule’s output gives <code>a#b</code> and <code>#ab</code>. Comparing those marked words would give the wrong answer for the original grammars.</p>
+<p>For the rules below, the Lean theorem gives a finite test on the original words. Both starts must be unambiguous, meaning each word has at most one parse from each start.</p>
+<div class="equation">X → u &nbsp; | &nbsp; aYv &nbsp; | &nbsp; Yv</div>
+<p>Here <i>a</i> is one letter and <i>u</i> and <i>v</i> are strings of letters. The last rule requires a nonempty <i>v</i>. If the languages differ, the proof bounds how long the shortest distinguishing word can be.</p>
+<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">Lean theorem</a> starts with these rules. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a> explains the conversion from other forms separately.</p>
 </section>
-
+<section id="proof">
+<p class="kicker">02 &nbsp; / &nbsp; Recursive branching</p>
+<h2>Three nonterminals in total</h2>
+<p>Suppose the joint grammar has just <i>X, Y, Z</i>. Each rule reads one letter, then leaves any number of symbols to expand. We compare the single starts <i>X</i> and <i>Y</i>.</p>
+<p>The proof counts parses modulo two. For an unambiguous start, a count of one means the word belongs to the language and zero means it does not.</p>
+<p id="guard"><span id="blocks"></span>If the counts agree on every word, the two starts have the same value. That leaves just two distinct generators to consider. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">two-generator argument</a> gives a finite set of equations from which the equality follows.</p>
+<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L85">result in Lean</a> guarantees a finite guarded proof. Each recursive use of a claim adds at least one symbol around it. Searching for a proof and a distinguishing word in parallel therefore settles the comparison under the unambiguity assumption.</p>
+</section>
 <section id="example">
-<p class="kicker">02 &nbsp; / &nbsp; A working example</p>
+<p class="kicker">Example</p>
 <h2>One word, two trees</h2>
-<p>Let <i>b</i> stand for a leaf and <i>a</i> for a fork. A tree written in prefix order starts with its root. The green grammar expands both children immediately. The red grammar uses the next letter to decide whether the first child is a leaf or a fork.</p>
+<p>This example has four variables and its own proof. Let <i>b</i> stand for a leaf and <i>a</i> for a fork. A tree written in prefix order starts with its root. The green grammar expands both children immediately. The red grammar uses the next letter to decide whether the first child is a leaf or a fork.</p>
 <div class="lab" id="treeLab">
 <div class="labtop"><span class="smallcap">Compare the rules</span>
 <div class="switch nojs" role="group" aria-label="Last production"><button type="button" data-mode="0" aria-pressed="true">Original</button><button type="button" data-mode="1" aria-pressed="false">Remove a child</button></div></div>
@@ -306,144 +294,17 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <div class="verdict" aria-live="polite"><strong id="verdict">Equal on all words.</strong> <span id="explain">Lean checks a four-row proof. Both starts accept aabbb and reject aabb.</span></div>
 <details><summary>Inspect the derivations</summary><div id="steps"><p><code>X ⇒ aXX ⇒ aaXXX ⇒ aabXX ⇒ aabbX ⇒ aabbb</code></p><p><code>Y ⇒ aT ⇒ aaYYY ⇒ aabYY ⇒ aabbY ⇒ aabbb</code></p></div></details>
 </div>
-<p>In the original grammar, <i>Z</i> accounts for a leaf and the remaining child. When the first child is itself a fork, <i>T</i> must handle its two children <em>and</em> the original second child. Removing the third <i>Y</i> lets the red grammar finish early on <code>aabb</code>. The green grammar still needs one more tree.</p>
-<p>The <a href="#top">first figure</a> shows the successful parses. A finite trace illustrates the behavior. The four-row certificate proves the all-words statement, and Lean separately checks that the grammar is unambiguous.</p>
-<div class="proof"><span class="smallcap">Proof files</span><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Trees.lean#L41">Trees.equivalent</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Trees.lean#L49">Trees.mutant_inequivalent</a></div>
-</section>
-
-<section id="series">
-<p class="kicker">03 &nbsp; / &nbsp; Method</p>
-<h2>From words to series</h2>
-<p>Write <i>S(w)</i> for the number of parses of <i>w</i> from start <i>S</i>, reduced modulo two. For a promised start, that number is either zero or one even before reduction. Comparing the two parity series therefore compares the languages.</p>
-<div class="display">L(S) = L(T) &nbsp; ⇔ &nbsp; ∀ w, &nbsp; S(w) + T(w) = 0</div>
-<p>Here addition is XOR. A product <i>XY</i> tries every split of a word into a prefix read by <i>X</i> and a suffix read by <i>Y</i>. Order matters. A stack lists the pending variables from left to right. A polynomial is a finite XOR of such stacks.</p>
-<p>Reading one letter <i>a</i> takes a left derivative, written <i>D<sub>a</sub>S(w) = S(aw)</i>. In the example, <i>D<sub>a</sub>X = XX</i> and <i>D<sub>a</sub>Y = Z + T</i>. Checking the claim <i>X + Y = 0</i> now leads to another claim, <i>XX + Z + T = 0</i>.</p>
-<p class="note"><strong>Why the promise matters.</strong> Two parses of one word give parity zero. With ambiguous starts a parity comparison can miss a difference in language membership. The algebraic theorems still apply to parity.</p>
-<h3>Why the missing marker matters</h3>
-<p>In 2013, <a href="https://www.sciencedirect.com/topics/computer-science/equivalence-problem">Alexander Okhotin’s survey</a> listed equivalence for unambiguous linear grammars as unresolved. The location of the middle of a word matters here.</p>
-<p>A marked grammar tells us where the two sides of a word meet. <a href="https://users.utu.fi/harju/articles/eilenb.pdf#page=10">Harju and Karhumäki</a> explain how to compare parse counts in that setting. With unambiguous starts those counts are zero or one, so comparing them decides language equality.</p>
-<p>Consider two ways to produce <code>ab</code>. One grammar uses <i>S → aT, T → b</i>. The other uses <i>R → Ub, U → a</i>. If we insert a marker just before the final rule’s output, the first gives <code>a#b</code> and the second gives <code>#ab</code>. Adding a marker has made equal languages look different.</p>
-<p>Astra’s <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">Lean theorem</a> compares the original words. For the rules below, it bounds the length of a shortest distinguishing word whenever the languages differ. Both starts must be unambiguous.</p>
-<details><summary>See the rule form and its boundary</summary>
-<div class="equation">X → u &nbsp; | &nbsp; aYv &nbsp; | &nbsp; Yv</div>
-<p>Here <i>u</i> and <i>v</i> are terminal strings. The last form requires a nonempty <i>v</i>. The proof allows an empty constant and needs no visible midpoint. The conversion from general linear syntax is explained outside Lean in the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a>.</p><p>In <i>X → aXX</i> the pending suffix is a second recursive call. A fixed terminal string no longer models its possible outputs. The <a href="Research.html">archived linear report</a> includes the original experiment and bound calculator.</p>
-</details>
-<div class="proof"><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Branch.lean#L82">Branch.run_iff</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">checkLinear_correct</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Barrier.lean#L8">noFiniteModes</a></div>
-</section>
-
-<section id="guard">
-<p class="kicker">04 &nbsp; / &nbsp; Proof system</p>
-<h2>How a finite proof can refer to itself</h2>
-<p>Think of a certificate as a short list of claims that support one another. To check them, give each terminal <i>a</i> a helper <i>[a]</i> that consumes just that letter. For every variable <i>i</i>, write an equation <i>E<sub>i</sub></i> whose terms are the variable itself and all its one-step expansions. Each equation has zero parity series.</p>
-<details><summary>How do the equations capture every depth?</summary>
-<div class="formula">
-<span class="smallcap">The degree criterion</span>
-<div class="equation">E<sub>i</sub> = i + ∑<sub>i → a s</sub> [a] s &nbsp;=&nbsp; 0<br>S + T &nbsp;∈&nbsp; ⋂<sub>n ≥ 0</sub> (I + F<sub>n</sub>)</div>
-<p>Let <i>I</i> consist of finite sums of equations with stacks placed on either side. Let <i>F<sub>n</sub></i> be sums of stacks of length at least <i>n</i>. Membership in <i>I + F<sub>n</sub></i> is exactly agreement on all words shorter than <i>n</i>. The intersection therefore captures equality at every depth.</p>
-</div>
-<p>The forward implication expands one head at a time. The reverse implication uses a simple fact. A stack with <i>n</i> symbols must read at least <i>n</i> letters before it can finish. The challenge is turning the infinite intersection into a finite certificate.</p>
-</details>
-<p>A <strong>guarded proof</strong> lists claims <i>P₀, …, Pₖ</i>, starting with the requested difference. A row may use the original equations freely. Every recursive use of a listed claim must add at least one symbol on the left or right. If all claims hold up to some depth, the added symbol buys one more step. Induction proves them at every depth.</p>
-<h3>A forest and a right-hand guard</h3>
-<p>Let <i>T</i> stand for one tree and <i>X</i> for a nonempty forest. Either <i>XT</i> or <i>TX</i> describes a sequence of at least two trees. The example has a proof with a single recursive call on the right.</p>
-<div class="lab">
-<div class="labtop"><span class="smallcap">One guarded row</span><button type="button" class="linkbtn nojs" id="cancel" aria-controls="terms" aria-pressed="false">Cancel equal pairs</button></div>
-<div class="calc">R = X + T + TX &nbsp; &nbsp; P = XT + TX<br>P = XR + RX + PX</div>
-<div class="calc" id="terms"><span class="cancel">XX</span> + <b>XT</b> + <span class="cancel">XTX</span> + <span class="cancel">XX</span> + <b>TX</b> + <span class="cancel">TXX</span> + <span class="cancel">XTX</span> + <span class="cancel">TXX</span></div>
-<div class="sans" id="result" aria-live="polite">The three expansions give eight terms. Each repeated term cancels under XOR.</div>
-</div>
-<p>The defining equations imply <i>R = 0</i>. The call <i>PX</i> carries an extra forest symbol, so it passes the guard. A bare call <i>P = P</i> would fail.</p>
-<div class="proof"><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Adjoin.lean#L67">Adic.equivalence</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Guard.lean#L85">guarded_equivalence</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Forest.lean#L112">Forest.equal</a></div>
-</section>
-<section id="proof">
-<p class="kicker">05 &nbsp; / &nbsp; Main result</p>
-<h2>Why three variables work</h2>
-<p>Imagine a grammar with variables <i>X</i>, <i>Y</i> and <i>Z</i>. We want to compare the languages of <i>X</i> and <i>Y</i>. If the languages differ, the search will eventually find a word in just one of them. So we can concentrate on the other possibility.</p>
-<div class="formula">
-<span class="tag">Proved &nbsp;·&nbsp; three nonterminals</span>
-<p style="margin-top:14px">If <i>X</i> and <i>Y</i> agree, they describe the same series. Every variable in the grammar can now be expressed using just <strong>two generators</strong>, <i>Y</i> and <i>Z</i>. Their products either commute or they don’t.</p>
-</div>
-<div class="paths">
-<div><span class="smallcap">Case A</span><span class="math">YZ = ZY</span><h4>Count the symbols</h4><p>Swapping neighbors preserves the answer. Each stack can be described by counts. Finitely many leading count patterns suffice to reduce every true identity.</p><a class="sans" href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Commuting.lean#L27">Commuting case ↗</a></div>
-<div><span class="smallcap rust">Case B</span><span class="math">YZ ≠ ZY</span><h4>Keep their order</h4><p>Distinct words in these two generators are linearly independent. A finite sum can vanish only if every word cancels with an identical copy.</p><a class="sans" href="https://github.com/Spacedust9016/CFG1/blob/main/lean/FreePair.lean#L139">Independent case ↗</a></div>
-</div>
-<p>Both cases give a finite set of equations that generates every true polynomial identity. In particular, it can explain what happens to each equation when we read another letter. That gives a finite proof for the original query.</p>
-<p><strong>Isn’t assuming equality circular?</strong> We use the assumption to prove that a certificate exists whenever the starts agree. The algorithm receives the grammar and the two starts. It searches for a certificate and a counterexample in parallel, increasing the bounds until one succeeds.</p>
-<p class="note"><strong>Count the variables carefully.</strong> This theorem handles three nonterminals across both starts combined. Two separate grammars with three nonterminals each can give six after renaming. The result for arbitrary start stacks applies to two nonterminals.</p>
-<details><summary>How do counts give a finite set of equations?</summary>
-<p>Choose a fixed order on the variables and compare count vectors lexicographically. Call a stack a leading stack if it equals a sum of smaller ones. Given one vector, any other vector that fails to dominate it has a smaller value in some coordinate. Fixing that coordinate gives a finite collection of problems with one less dimension. This is the idea of <a href="https://people.csail.mit.edu/madhu/FT05/scribe/lect18.pdf#page=2">Dickson’s lemma</a>. Once the variables commute, Hilbert’s basis theorem also gives finite generation. The Lean proof works directly with count vectors.</p>
-<p>The result supplies a finite list of leading stacks. Any larger one contains the counts of a stack on that list. Commutation lets us place the extra symbols around it. A rewrite decreases the leading term, so an identity that escaped the list would yield a smaller one that also escaped. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Dickson.lean#L12">Read the induction in Lean</a>.</p>
-</details>
-<details><summary>Why does noncommutation imply independence?</summary>
-<p>The argument follows <a href="#cohn">Cohn’s two-generator theorem</a>. Take any word that tells <i>UV</i> and <i>VU</i> apart. A polynomial dependence can be grouped by its first symbol into a relation <i>UF = VH</i>. Orient the relation by the shortest words accepted by <i>U</i> and <i>V</i>. Division gives <i>U = VQ</i> in the appropriate direction.</p>
-<p>Now <i>UV + VU = V(QV + VQ)</i>. The initial <i>V</i> has no empty-word term and takes at least one letter. There is a shorter witness that <i>Q</i> and <i>V</i> fail to commute. Removing the constant term of <i>Q</i> preserves that fact. Induction and a uniquely readable longest substitution give independence. The details are in <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Division.lean#L107">division</a> and <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/FreeChange.lean#L129">change of variables</a>.</p>
-</details>
-<details><summary>When can the grammar have more variables?</summary>
-<p>The same proof applies if all variables can be expressed as polynomials in two generators from the grammar, each with zero constant term. One sufficient condition is that the target uses a closed pair of symbols and every other variable can be reconstructed from the source start. Repeating those reconstructions on an equal target expresses the other variables in the target pair. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/RecoveredTwo.lean#L77">See the recovery theorem</a>.</p>
-</details>
-<div class="proof"><span class="smallcap">Check the statements</span><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Generated.lean#L70">Two.basis</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L85">three_compression</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L108">decideThree</a></div>
-</section>
-
-<section id="limits">
-<p class="kicker">06 &nbsp; / &nbsp; Limits and counterexamples</p>
-<h2>Where the argument stops</h2>
-<p>With a fourth variable, identifying two equal starts may leave three generators. A dependence can now take the form</p>
-<div class="display">UF &nbsp;=&nbsp; VH + WK.</div>
-<p>Reading a shortest word of <i>V</i> can still leave a contribution from <i>WK</i>. The division step no longer isolates one quotient. That is a gap in this argument. A different argument might still give a finite proof.</p>
-<h3 id="blocks">When one letter sets the pace</h3>
-<p>Suppose every rule on <i>a</i> pushes two children and every rule on <i>b</i> finishes one symbol. There can be hundreds of variables and many choices at each step. Read the same letters from two stacks of the same height and the heights stay together. Neither run can finish before the other and still read more input.</p>
-<p>Lean proves <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Synchronous.lean#L94">compression for all stack pairs</a> whenever each letter fixes the number of children. Each letter can have its own number. Under the unambiguity promise, search always settles equivalence for this family.</p>
-<details><summary>What if the heights drift apart?</summary>
-<p>Sometimes we can read an entire tree as one block. A tree finishes its block. A forest can finish or leave one more forest. Inside a block the original grammar can branch as much as it likes. We must prove the equations that justify the new reading and show that the blocks let us distinguish competing terms.</p>
-<p>In the <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/BlockForest.lean#L78">coloured forest family</a>, each tree colour has a private leaf. A tree and a forest can both accept the same leaf. Their difference appears only on longer words with a successful tree prefix. Lean shows that the first prefix test fails, yet using whole trees as blocks gives compression.</p>
-</details>
-<h3 id="escape">What would failure look like?</h3>
-<p>Take two copies of the tree grammar, one named <i>X</i> and one named <i>Y</i>. Read a long sequence of forks. After each letter the comparison gets bigger.</p>
-<div class="display">X + Y &nbsp; → &nbsp; X² + Y² &nbsp; → &nbsp; X³ + Y³ &nbsp; → &nbsp; …</div>
-<p>There is a shortcut. Expand <i>X(X + Y) + (X + Y)Y</i>. The two copies of <i>XY</i> cancel, leaving <i>X² + Y²</i>. Once we have read a letter we can freely reuse the earlier claim. The same trick handles every higher power.</p>
-<p>Now imagine an infinite input where these shortcuts eventually fail at every fixed stack length. Even with all earlier comparisons available as facts, no guarded proof can reduce the current comparison to an XOR of stacks within that bound. We call this an <em>escaping path</em>.</p>
-<p><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Escape.lean#L201">Lean proves both directions</a> for any true parity identity. It lacks a finite guarded proof exactly when such a path exists. Whether a true identity can ever produce one remains open.</p>
-<details><summary>Why does an infinite path matter for finite words?</summary>
-<p>The infinite input is a way to follow a sequence of proof obligations. If all immediate derivatives could be proved after saving the parent, prefixing their proofs by the consumed letters would prove the parent. A failed proof therefore has a failed child at every stage.</p>
-<p>There are only finitely many different XORs of bounded stacks after cancelling duplicates. If a failed child reduces to one of them, that reduction becomes a permanent fact at the next step. Reusing it later would prove a row that was supposed to fail. This rules out every fixed bound in turn.</p>
-<p>The reverse direction uses a <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Delay.lean#L230">correction by suffixes</a> to show that a proof survives differentiation. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">technical note</a> gives the full argument and a sufficient condition using ordinary polynomial reductions.</p>
-</details>
-<details><summary>Why ordinary rewriting and factorization can fail</summary>
-<p>The forest example has a guarded proof. Yet the defining equations alone cannot prove the comparison by ordinary rewriting. Lean verifies a <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Shift.lean#L78">countermodel</a> in which those equations hold and the comparison fails.</p>
-<p>The same example defeats the <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/FactorLimit.lean#L33">splitting condition</a>. A tree and a forest both accept a single leaf, so neither can have an extra nonempty factor. They differ on two leaves, ruling out equality as well. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">proof guide</a> explains when splitting works.</p>
-</details>
-</section>
-
-<section id="reproduce">
-<p class="kicker">07 &nbsp; / &nbsp; Check the evidence</p>
-<h2>Reproduce the results</h2>
-<p>The verifier compiles 59 Lean modules and runs four Python test suites. A bounded Python search returns <code>unknown</code> if it finds neither a proof nor a distinguishing word.</p>
-<p>Use Lean 4.19.0 and Python 3.10 or newer. The repository pins the Lean version for elan. Both parts use their standard libraries.</p>
-<pre><code id="commands">git clone https://github.com/Spacedust9016/CFG1.git
-cd CFG1
-python verify.py</code></pre>
-<div class="actions"><a class="btn" href="https://github.com/Spacedust9016/CFG1/tree/main/lean">Browse all proofs ↗</a><button class="linkbtn nojs" type="button" id="copy">Copy commands</button></div>
-<p class="note"><strong>What to expect.</strong> The verification script builds each module in a clean temporary directory. It checks the derivations of the results. Running the full exhaustive search on a new grammar may be impractically expensive.</p>
-<h3 id="references">Earlier results and further reading</h3>
-<ol class="refs">
-<li>Vladislav Makarov, <a href="https://arxiv.org/abs/2212.03786">Why the equivalence problem for unambiguous grammars has not been solved back in 1966?</a> (2022). Background on the difficulty of extending power-series methods.</li>
-<li id="cohn">P. M. Cohn, <a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=399">Free Ideal Rings and Localization in General Rings</a>, Proposition 6.7.3. The two-generator argument used in Section 5.</li>
-<li><a href="https://ii.uni.wroc.pl/~aje/mgr/6.pdf#page=15">Classical work on bisimulation and simple grammars</a>. Context for comparison by factorization.</li>
-<li><a href="Research.html">Earlier interactive report</a>. The original linear proof, witness calculator and historical source snapshot. Use the <a href="https://github.com/Spacedust9016/CFG1">repository</a> for current sources.</li>
-</ol>
+<p>When the first child is a fork, <i>T</i> must handle its two children and the original second child. Removing one <i>Y</i> lets the red grammar finish early on <code>aabb</code>. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Trees.lean">Check the example in Lean</a>.</p>
 </section>
 <section id="roadmap">
-<p class="kicker">08 &nbsp; / &nbsp; Roadmap</p>
-<h2>What remains open?</h2>
-<ol class="road">
-<li><h4>Linear grammars</h4><p>A <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">finite length bound</a> settles equivalence for the stated linear rules.</p></li>
-<li><h4>Recursive branching</h4><p>Finite guarded proofs suffice for <a href="#proof">three nonterminals with single starts</a> and for <a href="#blocks">fixed arity per letter</a>, among other cases.</p></li>
-<li><h4>What failure requires</h4><p>A true equality lacks a finite guarded proof exactly when it has an <a href="#escape">escaping path</a>.</p></li>
-<li class="next"><div class="smallcap">Open</div><h4>Can a true equality have an escaping path?</h4><p>Ruling out every such path would <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">prove compression</a>. One verified example would refute it.</p></li>
-</ol>
+<p class="kicker" id="limits">Open question</p>
+<h2>Does every true equality have a finite guarded proof?</h2>
+<p id="escape">With more nonterminals, identifying two equal starts can still leave three or more generators. The argument above stops there. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">technical note</a> describes what a counterexample would require.</p>
+<p id="references"><a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md#historical-context">Earlier work on linear grammars</a></p>
+<p id="reproduce"><a href="https://github.com/Spacedust9016/CFG1#verify-locally">Verify the proofs locally</a></p>
 </section>
 </article></div>
-<footer class="foot"><strong>CFG1 &nbsp; / &nbsp; Spacedust9016</strong><a href="https://github.com/Spacedust9016/CFG1">Repository ↗</a><a href="#top">Back to the trees ↑</a></footer>
+<footer class="foot"><strong>CFG1</strong><a href="https://github.com/Spacedust9016/CFG1">Repository ↗</a><a href="#top">Back to the trees ↑</a></footer>
 </main>
 <script>
 document.documentElement.classList.add('js');
@@ -495,12 +356,7 @@ function example(bad){
   lab.querySelector('details').open=bad;
 }
 all('[data-mode]').forEach(b=>b.addEventListener('click',()=>example(b.dataset.mode==='1')));
-one('#cancel').addEventListener('click',function(){
-  const done=one('#terms').classList.toggle('reduced');
-  this.setAttribute('aria-pressed',String(done));
-  this.textContent=done?'Show all terms':'Cancel equal pairs';
-  one('#result').textContent=done?'Only XT + TX remains. This is exactly P.':'The three expansions give eight terms. Each repeated term cancels under XOR.';
-});
+
 const menu=one('#jump'),nav=all('.rail a[href^="#"]');
 nav.forEach(el=>menu.add(new Option(el.textContent.replace(/^(\d\d)\s*/,'$1  '),el.hash.slice(1))));
 menu.add(new Option('Earlier linear report ↗','archive'));
@@ -514,11 +370,7 @@ function update(){
   if(document.activeElement!==menu)menu.value=active?active.hash.slice(1):'top';
 }
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
-one('#copy').onclick=async function(){
-  try{await navigator.clipboard.writeText(one('#commands').textContent);this.textContent='Copied ✓'}
-  catch{const r=document.createRange();r.selectNodeContents(one('#commands'));getSelection().removeAllRanges();getSelection().addRange(r);this.textContent='Selected for copying'}
-  setTimeout(()=>this.textContent='Copy commands',2300);
-};
+
 one('#print').onclick=()=>window.print();
 let closed=[];
 addEventListener('beforeprint',()=>{finish();closed=all('details:not([open])');closed.forEach(d=>d.open=true)});
