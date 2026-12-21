@@ -4,7 +4,7 @@ The [finite compression results](COMPRESSION.md) extend the project to recursive
 
 **Earlier work on mutually recursive branching** is in [RECURSION.md](RECURSION.md). It includes the proof checker, the recover-and-replay decision theorem, an explicit counterexample to dropping a hypothesis, and a conditional search theorem for the full branching rule format.
 
-**Status.** The unrestricted problem for unambiguous context-free grammars is unresolved by this work. The verified result here is a decision procedure for the linear case in the rule form below. The proof does not assume a visible midpoint, equal output lengths, determinism, or a bound on recursion depth. I have not established publication priority.
+**Status.** The unrestricted problem for unambiguous context-free grammars is unresolved by this work. The verified result here is a decision procedure for the linear case in the rule form below. The proof does not assume a visible midpoint, equal output lengths, determinism, or a bound on recursion depth.
 
 The [branching extension](BRANCHING.md) adds a generic Lean elimination procedure, an exact comparison theorem for finite summary machines with visible stacks, and an experimental solver for grammars containing balanced-parenthesis blocks.
 
@@ -113,4 +113,4 @@ The initial pair both generate $a^n(bc)^n$. After the change, the first differen
 
 ## Context
 
-The [maintained list of open questions](https://a3nm.net/work/research/questions/) and [Makarov's discussion](https://arxiv.org/abs/2212.03786) describe the general problem. [Harju and Karhumäki](https://users.utu.fi/harju/articles/eilenb.pdf#page=10) discuss marked linear grammars via multitape automata. The marked case is also formalized separately in [Grammar.lean](../lean/Grammar.lean). The unmarked theorem uses the full terminal word, so it does not assume a separator.
+The [maintained list of open questions](https://a3nm.net/work/research/questions/) and [Makarov's discussion](https://arxiv.org/abs/2212.03786) describe the general problem. [Harju and Karhumäki](https://users.utu.fi/harju/articles/eilenb.pdf#page=10) explain how multitape automata decide multiplicity equivalence for marked linear grammars. Under the unambiguity promise, matching parse counts is equivalent to matching languages. The marked case is also formalized separately in [Grammar.lean](../lean/Grammar.lean). The unmarked theorem uses the full terminal word, so it does not assume a separator.

@@ -4,7 +4,7 @@
 
 [The follow-up on compression](COMPRESSION.md) proves additional cases of the implication below, including the comparison of two individual starts with three nonterminals in total.
 
-**Status.** The general decision problem remains unresolved here. The main new results are an exact description of equivalence for arbitrary branching in Greibach form, a finite proof system for positive instances, and a terminating algorithm for one family with mutually recursive variables. The examples include proofs that ordinary polynomial consequences alone miss some true identities. No claim of publication priority is made.
+**Status.** The general decision problem remains unresolved here. Lean verifies an exact description of equivalence for arbitrary branching in Greibach form, a finite proof system for positive instances, and a terminating algorithm for one family with mutually recursive variables. The examples include proofs that ordinary polynomial consequences alone miss some true identities.
 
 ## What is proved for the general case?
 
@@ -105,4 +105,4 @@ Run all proof checks from the repository root using Lean 4.19.0 and Python 3.10 
 .\verify.ps1 -Lean 'C:\path\to\lean.exe'
 ~~~
 
-To run just the new proof search examples, use `python -B experiments/test_guard.py`.
+To run just the proof search examples, use `python -B experiments/test_guard.py`.

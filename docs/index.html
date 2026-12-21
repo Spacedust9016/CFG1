@@ -292,7 +292,7 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <tr><td><a href="#escape">Infinite paths</a></td><td>For any grammar, a true identity fails to compress exactly when it has an escaping path.</td><td>Proved</td></tr>
 <tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">General branching</a></td><td>Checking a proposed proof is sound. A finite proof may still be missing for some equal pair.</td><td>Open</td></tr>
 </tbody></table>
-<p class="sans">These labels describe what this project verifies. We make no claim of priority. See the <a href="#references">related work</a> and the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">detailed theorem guide</a>.</p>
+<p class="sans">“Proved” means Lean checks the statement under the listed assumptions. See the <a href="#references">related work</a> and the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">detailed theorem guide</a>.</p>
 </section>
 
 <section id="example">
@@ -321,7 +321,8 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <p>Reading one letter <i>a</i> takes a left derivative, written <i>D<sub>a</sub>S(w) = S(aw)</i>. In the example, <i>D<sub>a</sub>X = XX</i> and <i>D<sub>a</sub>Y = Z + T</i>. Checking the claim <i>X + Y = 0</i> now leads to another claim, <i>XX + Z + T = 0</i>.</p>
 <p class="note"><strong>Why the promise matters.</strong> Two parses of one word give parity zero. With ambiguous starts a parity comparison can miss a difference in language membership. The algebraic theorems still apply to parity.</p>
 <h3>Where linear recursion ends</h3>
-<p>For a linear grammar a recursive rule leaves only one unknown variable, possibly with a fixed suffix. The earlier argument strips right-hand letters, solves for one variable and checks the recursion after substitution. A bound on distinguishing words follows by induction on the number of variables.</p>
+<p>A marked grammar tells us where the two sides of a word meet. <a href="https://users.utu.fi/harju/articles/eilenb.pdf#page=10">Harju and Karhumäki</a> explain how to compare parse counts in that setting. With unambiguous starts those counts are zero or one, so comparing them decides language equality.</p>
+<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">linear test here</a> works without a marker for the rules below. A recursive rule leaves only one unknown variable, possibly with a fixed suffix. The earlier argument strips right-hand letters, solves for one variable and checks the recursion after substitution. A bound on distinguishing words follows by induction on the number of variables.</p>
 <details><summary>See the rule form and its boundary</summary>
 <div class="equation">X → u &nbsp; | &nbsp; aYv &nbsp; | &nbsp; Yv</div>
 <p>Here <i>u</i> and <i>v</i> are terminal strings. The last form requires a nonempty <i>v</i>. The proof allows an empty constant and needs no visible midpoint. The conversion from other linear syntax is a separate argument in the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a>.</p><p>In <i>X → aXX</i> the pending suffix is a second recursive call. A fixed terminal string no longer models its possible outputs. The <a href="Research.html">archived linear report</a> includes the original experiment and bound calculator.</p>
@@ -369,7 +370,7 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <p><strong>Isn’t assuming equality circular?</strong> We use the assumption to prove that a certificate exists whenever the starts agree. The algorithm receives the grammar and the two starts. It searches for a certificate and a counterexample in parallel, increasing the bounds until one succeeds.</p>
 <p class="note"><strong>Count the variables carefully.</strong> This theorem handles three nonterminals across both starts combined. Two separate grammars with three nonterminals each can give six after renaming. The result for arbitrary start stacks applies to two nonterminals.</p>
 <details><summary>How do counts give a finite set of equations?</summary>
-<p>Choose a fixed order on the variables and compare count vectors lexicographically. Call a stack a leading stack if it equals a sum of smaller ones. Given one vector, any other vector that fails to dominate it has a smaller value in some coordinate. Fixing that coordinate gives a finite collection of problems with one less dimension. This is the idea of Dickson’s lemma.</p>
+<p>Choose a fixed order on the variables and compare count vectors lexicographically. Call a stack a leading stack if it equals a sum of smaller ones. Given one vector, any other vector that fails to dominate it has a smaller value in some coordinate. Fixing that coordinate gives a finite collection of problems with one less dimension. This is the idea of <a href="https://people.csail.mit.edu/madhu/FT05/scribe/lect18.pdf#page=2">Dickson’s lemma</a>. Once the variables commute, Hilbert’s basis theorem also gives finite generation. The Lean proof works directly with count vectors.</p>
 <p>The result supplies a finite list of leading stacks. Any larger one contains the counts of a stack on that list. Commutation lets us place the extra symbols around it. A rewrite decreases the leading term, so an identity that escaped the list would yield a smaller one that also escaped. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Dickson.lean#L12">Read the induction in Lean</a>.</p>
 </details>
 <details><summary>Why does noncommutation imply independence?</summary>
@@ -429,10 +430,10 @@ cd CFG1
 python verify.py</code></pre>
 <div class="actions"><a class="btn" href="https://github.com/Spacedust9016/CFG1/tree/main/lean">Browse all proofs ↗</a><button class="linkbtn nojs" type="button" id="copy">Copy commands</button></div>
 <p class="note"><strong>What to expect.</strong> The verification script builds each module in a clean temporary directory. It checks the derivations of the results. Running the full exhaustive search on a new grammar may be impractically expensive.</p>
-<h3 id="references">Further reading</h3>
+<h3 id="references">Earlier results and further reading</h3>
 <ol class="refs">
 <li>Vladislav Makarov, <a href="https://arxiv.org/abs/2212.03786">Why the equivalence problem for unambiguous grammars has not been solved back in 1966?</a> (2022). Background on the difficulty of extending power-series methods.</li>
-<li id="cohn">P. M. Cohn, <a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=400">Free Ideal Rings and Localization in General Rings</a>, Proposition 6.7.3. The two-generator argument used in Section 5.</li>
+<li id="cohn">P. M. Cohn, <a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=399">Free Ideal Rings and Localization in General Rings</a>, Proposition 6.7.3. The two-generator argument used in Section 5.</li>
 <li><a href="https://ii.uni.wroc.pl/~aje/mgr/6.pdf#page=15">Classical work on bisimulation and simple grammars</a>. Context for comparison by factorization.</li>
 <li><a href="Research.html">Earlier interactive report</a>. The original linear proof, witness calculator and historical source snapshot. Use the <a href="https://github.com/Spacedust9016/CFG1">repository</a> for current sources.</li>
 </ol>

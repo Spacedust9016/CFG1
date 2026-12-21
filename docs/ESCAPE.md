@@ -1,6 +1,6 @@
 # Can a true identity keep producing new obligations?
 
-**The universal compression conjecture is still open here.** The new results describe failure for an arbitrary grammar, and prove compression for some families of unbounded size. The statements concern parity of parse counts. Language equality follows when both starts are unambiguous.
+**The universal compression conjecture is still open here.** The results below characterize failure for an arbitrary grammar and establish compression for several families of unbounded size. The statements concern parity of parse counts. Language equality follows when both starts are unambiguous.
 
 ## A path that looks dangerous
 

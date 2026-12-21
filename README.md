@@ -17,13 +17,13 @@ CFG1 explores whether we can replace infinitely many word comparisons with a fin
 
 A stack growing forever is easy to produce. The harder question is whether it can keep producing obligations that earlier comparisons cannot explain. [The infinite-path theorem](docs/ESCAPE.md) gives an exact criterion for failure in any branching grammar. [See the example in the explainer](https://spacedust9016.github.io/CFG1/#escape).
 
-## What the proofs cover
+## What Lean verifies
 
 The branching results use rules of the form **X → a X₁ … Xₖ**. Each step emits one terminal, then pushes any finite number of symbols, including zero. The proofs count parses modulo two. For an unambiguous start, each word has zero or one parse, so parity records membership exactly. With ambiguity, two parses can cancel.
 
 | Setting | Result | Lean source |
 | --- | --- | --- |
-| Unambiguous linear grammars | A separate equivalence algorithm using a finite cutoff | [GeneralLinear](lean/GeneralLinear.lean) |
+| Unambiguous linear grammars in the [stated rule form](docs/LINEAR.md) | A finite equivalence test without a marked midpoint | [GeneralLinear](lean/GeneralLinear.lean) |
 | Recursive branching | Sound guarded certificates and a search for proofs or distinguishing words | [Guard](lean/Guard.lean) · [GuardSearch](lean/GuardSearch.lean) |
 | Finite splitting family of size *m* | At most *m² + m + 1* certificate rows for a true comparison | [Compression](lean/Compression.lean) |
 | Pairwise commuting series, including unary alphabets | A finite basis for all parity identities | [Commuting](lean/Commuting.lean) |
@@ -35,13 +35,19 @@ The branching results use rules of the form **X → a X₁ … Xₖ**. Each step
 
 **Why three?** Suppose the starts X and Y agree. Then X, Y and Z can all be expressed using just Y and Z. The [two-generator theorem](lean/Generated.lean) supplies a finite basis. This argument guarantees a certificate exists in the equal case. The search itself never receives the assumption that X and Y agree.
 
+## Earlier results used here
+
+- **Marked linear grammars.** [Harju and Karhumäki](https://users.utu.fi/harju/articles/eilenb.pdf#page=10) describe a decision procedure for comparing parse counts when the midpoint is identifiable. For unambiguous starts, the counts determine membership. [Grammar.lean](lean/Grammar.lean#L218) covers the marked case. [GeneralLinear.lean](lean/GeneralLinear.lean#L164) handles the stated linear rules without a marker.
+- **Commuting series.** On a one-letter alphabet, multiplication is ordinary convolution. More generally, when the series commute, finite generation follows from Hilbert’s basis theorem after imposing commutation. The [Lean proof](lean/Commuting.lean) uses [Dickson’s lemma and leading terms](https://people.csail.mit.edu/madhu/FT05/scribe/lect18.pdf#page=2) directly.
+- **Two noncommuting series.** [Cohn, Proposition 6.7.3](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=399) supplies the freeness result formalized for parity series in [FreePair.lean](lean/FreePair.lean). The [three-variable proof](lean/Three.lean#L85) uses it after identifying the two equal starts.
+
 ## Read the proofs
 
 - [Linear grammars](docs/LINEAR.md) explains the cutoff argument and its rule format.
 - [Recursive branching](docs/RECURSION.md) follows the move from a single recursive call to several children.
 - [Finite bases](docs/BASIS.md) connects polynomial identities to guarded proofs.
 - [Compression](docs/COMPRESSION.md) lists precise hypotheses, Lean theorem names and remaining questions.
-- [Infinite paths and block proofs](docs/ESCAPE.md) explains the new criterion, left cancellation and the forest family.
+- [Infinite paths and block proofs](docs/ESCAPE.md) explains the criterion, left cancellation and the forest family.
 
 The [roadmap](https://spacedust9016.github.io/CFG1/#roadmap) connects these results to the general conjecture. The [earlier linear report](https://spacedust9016.github.io/CFG1/Research.html) remains available as a historical snapshot.
 

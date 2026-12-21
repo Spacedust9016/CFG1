@@ -21,7 +21,7 @@ The definitions in [BASIS.md](BASIS.md) are unchanged. A guarded proof checks fi
 | A finite splitting family of $m$ factors covering the two stacks | A guarded proof with at most $m^2+m+1$ rows for every true comparison | [Factor.bounded_guard](../lean/Compression.lean) |
 | At most one push per variable and terminal, or the more general finite XOR test succeeds | Compression for all stack comparisons | [Factor.simple_compress](../lean/Probes.lean) and [Factor.checked_compression](../lean/ProbeCheck.lean) |
 
-These conclusions concern the specified proof format. No claim of publication priority is made. For example, language equivalence for simple deterministic grammars already has a classical [bisimulation and factorization approach](https://ii.uni.wroc.pl/~aje/mgr/6.pdf#page=15).
+These bounds concern the specified proof format. Language equivalence for simple deterministic grammars already has a classical [bisimulation and factorization approach](https://ii.uni.wroc.pl/~aje/mgr/6.pdf#page=15).
 
 ## Why three nonterminals work
 
@@ -30,6 +30,8 @@ Suppose the grammar has variables $X,Y,Z$ and the question is whether $X$ equals
 Two generators give an algebraic dichotomy.
 
 ### Commuting series
+
+For commuting series, finite generation follows from [Hilbert’s basis theorem](https://people.csail.mit.edu/madhu/FT05/scribe/lect18.pdf#page=2) in the commutative polynomial ring. Lifting the generators back to ordered stacks adds the commutation relations. The Lean development proves the needed special case directly using Dickson’s lemma.
 
 If the two series commute, so do all polynomials in them. Adjacent swaps of stack symbols are then true identities. There are finitely many swaps, and a context on each side lets them implement any permutation.
 
@@ -41,7 +43,7 @@ If the two series commute, so do all polynomials in them. Adjacent swaps of stac
 
 ### Noncommuting series
 
-The argument follows [P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, Proposition 6.7.3, pp. 375–376](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=400). The Lean proof establishes the needed finite-polynomial independence statement directly over the two-element field.
+The argument follows [P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, Proposition 6.7.3, pp. 375–376](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/cohnfr.pdf#page=399). The Lean proof establishes the needed finite-polynomial independence statement directly over the two-element field.
 
 1. [Cancel.lean](../lean/Cancel.lean) proves cancellation on both sides by using shortest supporting words. [Division.lean](../lean/Division.lean) constructs a solution of $B Z=A$ whenever $B$ has constant coefficient one. Its successive approximations stabilize coefficient by coefficient.
 2. Suppose $X F=Y H$ with $F$ nonzero, and the shortest supporting word of $Y$ is no longer than that of $X$. Strip a shortest supporting word of $Y$ from the equality. All earlier contributions vanish. The new coefficient of $H$ has constant coefficient one, so division and cancellation give $X=Y Z$.
