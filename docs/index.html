@@ -207,11 +207,11 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <main class="wrap" id="paper">
 <div class="hero">
 <div>
-<div class="eyebrow">Grammar equivalence &nbsp;/&nbsp; Model benchmark</div>
+<div class="eyebrow">Astra &nbsp;/&nbsp; Grammar equivalence</div>
 <h1>When do two<br>grammars <em>agree?</em></h1>
 <p class="deck">One word can show that two grammars differ. What would it take to prove that they agree on <em>every</em> word?</p>
 <div class="actions"><a class="btn" href="#results">Explore results <span aria-hidden="true">↓</span></a><a class="linkbtn" href="#example">Try the example <span aria-hidden="true">↘</span></a></div>
-<p class="meta" style="display:block">The benchmark compared how Astra, Gemini and DeepSeek approached grammar equivalence. CFG1 contains Astra’s work.</p>
+<p class="meta" style="display:block">CFG1 is Astra’s submission to a model benchmark on grammar equivalence.</p>
 </div>
 <figure class="plate">
 <svg id="parse" viewBox="0 0 496 412" role="img" aria-labelledby="figtitle figdesc">
@@ -319,12 +319,14 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <p>Here addition is XOR. A product <i>XY</i> tries every split of a word into a prefix read by <i>X</i> and a suffix read by <i>Y</i>. Order matters. A stack lists the pending variables from left to right. A polynomial is a finite XOR of such stacks.</p>
 <p>Reading one letter <i>a</i> takes a left derivative, written <i>D<sub>a</sub>S(w) = S(aw)</i>. In the example, <i>D<sub>a</sub>X = XX</i> and <i>D<sub>a</sub>Y = Z + T</i>. Checking the claim <i>X + Y = 0</i> now leads to another claim, <i>XX + Z + T = 0</i>.</p>
 <p class="note"><strong>Why the promise matters.</strong> Two parses of one word give parity zero. With ambiguous starts a parity comparison can miss a difference in language membership. The algebraic theorems still apply to parity.</p>
-<h3>Where linear recursion ends</h3>
+<h3>Why the missing marker matters</h3>
+<p>In 2013, <a href="https://www.sciencedirect.com/topics/computer-science/equivalence-problem">Alexander Okhotin’s survey</a> listed equivalence for unambiguous linear grammars as unresolved. The location of the middle of a word matters here.</p>
 <p>A marked grammar tells us where the two sides of a word meet. <a href="https://users.utu.fi/harju/articles/eilenb.pdf#page=10">Harju and Karhumäki</a> explain how to compare parse counts in that setting. With unambiguous starts those counts are zero or one, so comparing them decides language equality.</p>
-<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">linear test here</a> works without a marker for the rules below. A recursive rule leaves only one unknown variable, possibly with a fixed suffix. The earlier argument strips right-hand letters, solves for one variable and checks the recursion after substitution. A bound on distinguishing words follows by induction on the number of variables.</p>
+<p>Consider two ways to produce <code>ab</code>. One grammar uses <i>S → aT, T → b</i>. The other uses <i>R → Ub, U → a</i>. If we insert a marker just before the final rule’s output, the first gives <code>a#b</code> and the second gives <code>#ab</code>. Adding a marker has made equal languages look different.</p>
+<p>Astra’s <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">Lean theorem</a> compares the original words. For the rules below, it bounds the length of a shortest distinguishing word whenever the languages differ. Both starts must be unambiguous.</p>
 <details><summary>See the rule form and its boundary</summary>
 <div class="equation">X → u &nbsp; | &nbsp; aYv &nbsp; | &nbsp; Yv</div>
-<p>Here <i>u</i> and <i>v</i> are terminal strings. The last form requires a nonempty <i>v</i>. The proof allows an empty constant and needs no visible midpoint. The conversion from other linear syntax is a separate argument in the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a>.</p><p>In <i>X → aXX</i> the pending suffix is a second recursive call. A fixed terminal string no longer models its possible outputs. The <a href="Research.html">archived linear report</a> includes the original experiment and bound calculator.</p>
+<p>Here <i>u</i> and <i>v</i> are terminal strings. The last form requires a nonempty <i>v</i>. The proof allows an empty constant and needs no visible midpoint. The conversion from general linear syntax is explained outside Lean in the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a>.</p><p>In <i>X → aXX</i> the pending suffix is a second recursive call. A fixed terminal string no longer models its possible outputs. The <a href="Research.html">archived linear report</a> includes the original experiment and bound calculator.</p>
 </details>
 <div class="proof"><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Branch.lean#L82">Branch.run_iff</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">checkLinear_correct</a><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Barrier.lean#L8">noFiniteModes</a></div>
 </section>

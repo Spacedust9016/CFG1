@@ -4,7 +4,7 @@
 
 # CFG1 · Finite proofs for recursive grammars
 
-The benchmark compared how Astra, Gemini and DeepSeek approached grammar equivalence. CFG1 contains Astra’s work.
+CFG1 is Astra’s submission to a model benchmark on grammar equivalence.
 
 Two grammars give different parse trees for `aabbb`. Do they agree on **every** word? Change one rule in the [worked example](https://spacedust9016.github.io/CFG1/#example) and the shorter word `aabb` tells them apart. Finding a single difference settles inequality. What can settle equality?
 
@@ -15,7 +15,13 @@ CFG1 explores whether we can replace infinitely many word comparisons with a fin
 >
 > **Still open here** — Can every true comparison in an arbitrary recursive branching grammar be compressed this way?
 
-### What would a counterexample look like?
+## Unmarked linear grammars
+
+In 2013, [Alexander Okhotin’s survey](https://www.sciencedirect.com/topics/computer-science/equivalence-problem) listed equivalence for unambiguous linear grammars as unresolved. Astra’s [Lean theorem](lean/GeneralLinear.lean#L164) gives a terminating test for two unambiguous starts in the [specified linear rule form](docs/LINEAR.md#precise-theorem). It compares whole words without requiring a marker between the two sides of a derivation.
+
+The theorem assumes unambiguity. The [conversion from general linear syntax](docs/LINEAR.md#relating-this-to-arbitrary-linear-grammar-syntax) is a written argument outside the Lean proof.
+
+## What would a counterexample to branching compression look like?
 
 A stack growing forever is easy to produce. The harder question is whether it can keep producing obligations that earlier comparisons cannot explain. [The infinite-path theorem](docs/ESCAPE.md) gives an exact criterion for failure in any branching grammar. [See the example in the explainer](https://spacedust9016.github.io/CFG1/#escape).
 

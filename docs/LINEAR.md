@@ -8,6 +8,12 @@ The [finite compression results](COMPRESSION.md) extend the project to recursive
 
 The [branching extension](BRANCHING.md) adds a generic Lean elimination procedure, an exact comparison theorem for finite summary machines with visible stacks, and an experimental solver for grammars containing balanced-parenthesis blocks.
 
+## Historical context
+
+In *Conjunctive and Boolean grammars* (2013), [Alexander Okhotin reported](https://www.sciencedirect.com/topics/computer-science/equivalence-problem) that the equivalence question was unresolved even for unambiguous linear grammars. The distinction between marked and unmarked input matters. For example, $S → aT, T → b$ and $R → Ub, U → a$ each generate only `ab`. Marking the position just before the terminal-only rule’s output gives `a#b` and `#ab`, respectively. Comparing those marked words would change the answer.
+
+The Lean theorem below compares unmarked words. Its input is already in the stated syntax. Formalizing the preprocessing step would extend the checked argument to the original grammar descriptions.
+
 ## Precise theorem
 
 [GeneralLinear.lean](../lean/GeneralLinear.lean) contains `Spine.LinearCFG.checkLinear_correct`. Let a finite alphabet be listed exactly once in `abc`. Take a finite grammar with two start variables $i,j$ and productions of these forms, where $a$ is a letter and $u,v$ are terminal strings.
