@@ -4,6 +4,8 @@
 
 # CFG1 · Finite proofs for recursive grammars
 
+The benchmark compared how Astra, Gemini and DeepSeek approached grammar equivalence. CFG1 contains Astra’s work.
+
 Two grammars give different parse trees for `aabbb`. Do they agree on **every** word? Change one rule in the [worked example](https://spacedust9016.github.io/CFG1/#example) and the shorter word `aabb` tells them apart. Finding a single difference settles inequality. What can settle equality?
 
 CFG1 explores whether we can replace infinitely many word comparisons with a finite collection of recursive claims. A **guard** makes each recursive use of a claim account for at least one extra stack symbol. Since every symbol must consume input, a proof can safely refer back to itself.

@@ -20,9 +20,10 @@
 <body>
 <main>
   <h1>CFG1 in plain language</h1>
+  <p>The benchmark compared how Astra, Gemini and DeepSeek approached grammar equivalence. CFG1 contains Astra’s work.</p>
   <p>Can two different sets of rules produce exactly the same strings? One string can prove they differ. Proving they agree means accounting for every possible string, even when there are infinitely many.</p>
   <h2>What are these rules?</h2>
-  <p>Think of a grammar as a recipe for making strings of letters. One recipe starts with an empty string and repeatedly adds two <code>a</code>s at the end. Another adds one <code>a</code> on each side. Both make exactly the strings with an even number of <code>a</code>s. A grammar is called unambiguous when every string it makes has just one derivation.</p>
+  <p>Think of a grammar as a recipe for making strings of letters. One recipe starts with an empty string and repeatedly adds two <code>a</code>s at the end. Another adds one <code>a</code> on each side. Both make exactly the strings with an even number of <code>a</code>s. A grammar is called unambiguous when every string it makes has just one parse tree.</p>
   <h2>What did we find?</h2>
   <p>The Lean proofs show that a computer can always settle the question for unambiguous linear grammars in the stated rule form. In a linear grammar, each step leaves at most one part still to be expanded. We also checked ways to compare certain branching grammars, where a rule can leave several parts to expand.</p>
   <h2>What are the 59 Lean files?</h2>

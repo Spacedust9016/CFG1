@@ -152,7 +152,7 @@ pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--
 .road{margin:38px 0 8px;padding:0;list-style:none}
 .road li{margin:0 0 0 12px;padding:0 0 30px 37px;position:relative}
 .road li:not(:last-child):before{content:"";position:absolute;top:10px;bottom:-10px;width:1px;left:0;background:var(--green)}
-.road li:nth-last-child(-n+3):before{background:none;border-left:1px dashed var(--rust)}
+.road li:nth-last-child(2):before{background:none;border-left:1px dashed var(--rust)}
 .road li:after{content:'✓';position:absolute;top:1px;left:-11px;width:23px;line-height:23px;font:600 14px/23px var(--sans);border-radius:50%;color:white;background:var(--green);text-align:center}
 .road li.next:after{content:'';background:var(--paper);border:2px solid var(--rust);width:19px;height:19px}
 .next h4,.next .smallcap{color:var(--rust)}
@@ -207,11 +207,11 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <main class="wrap" id="paper">
 <div class="hero">
 <div>
-<div class="eyebrow">Interactive explainer &nbsp;/&nbsp; December 2026</div>
+<div class="eyebrow">Grammar equivalence &nbsp;/&nbsp; Model benchmark</div>
 <h1>When do two<br>grammars <em>agree?</em></h1>
 <p class="deck">One word can show that two grammars differ. What would it take to prove that they agree on <em>every</em> word?</p>
 <div class="actions"><a class="btn" href="#results">Explore results <span aria-hidden="true">↓</span></a><a class="linkbtn" href="#example">Try the example <span aria-hidden="true">↘</span></a></div>
-<div class="meta"><span>Spacedust9016</span><span>Lean 4.19.0</span><span>59 proof modules</span></div>
+<p class="meta" style="display:block">The benchmark compared how Astra, Gemini and DeepSeek approached grammar equivalence. CFG1 contains Astra’s work.</p>
 </div>
 <figure class="plate">
 <svg id="parse" viewBox="0 0 496 412" role="img" aria-labelledby="figtitle figdesc">
@@ -277,9 +277,8 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <section id="results">
 <p class="kicker">01 &nbsp; / &nbsp; Results</p>
 <h2>What we can prove</h2>
-<p>A grammar describes a potentially infinite language using finitely many rules. Two grammars may build different trees for every word they share. We ask whether a finite computation can decide if the two languages are equal, given that each start has at most one parse per word.</p>
-<p>We count parses modulo two, translate equality into equations on stacks, and check finite proofs in Lean. A search runs two tests at increasing bounds. One looks for a distinguishing word. The other looks for a proof. A <em>compression theorem</em> guarantees that the second test eventually succeeds whenever the starts agree.</p>
-<p class="note"><strong>Scope.</strong> For branching grammars, every production has the form <span class="math">X → a X₁ ⋯ Xₖ</span>. It consumes one terminal and pushes any number of nonterminals, including zero. We count variables across the <strong>whole joint grammar</strong>. The formalization takes this Greibach rule form as input. The linear result uses a separate rule form.</p>
+<p>Each start must give at most one parse per word. We search for a word that distinguishes the starts and, in parallel, a finite proof that they agree. The search always finishes in the cases where we can prove that every true equality has such a proof.</p>
+<p class="note">A branching rule <span class="math">X → a X₁ ⋯ Xₖ</span> reads one letter and pushes zero or more symbols. We count nonterminals across both starts together. The linear case uses separate rules.</p>
 <table class="table">
 <thead><tr><th>Setting</th><th>What the proof establishes</th><th style="text-align:right">Status</th></tr></thead>
 <tbody>
@@ -292,7 +291,7 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <tr><td><a href="#escape">Infinite paths</a></td><td>For any grammar, a true identity fails to compress exactly when it has an escaping path.</td><td>Proved</td></tr>
 <tr><td><a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">General branching</a></td><td>Checking a proposed proof is sound. A finite proof may still be missing for some equal pair.</td><td>Open</td></tr>
 </tbody></table>
-<p class="sans">“Proved” means Lean checks the statement under the listed assumptions. See the <a href="#references">related work</a> and the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">detailed theorem guide</a>.</p>
+<p class="sans">See the <a href="#references">related work</a> and the <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">detailed theorem guide</a>.</p>
 </section>
 
 <section id="example">
@@ -407,23 +406,16 @@ pre{background:none;color:var(--ink);border:1px solid var(--line);font-size:9pt}
 <p>There are only finitely many different XORs of bounded stacks after cancelling duplicates. If a failed child reduces to one of them, that reduction becomes a permanent fact at the next step. Reusing it later would prove a row that was supposed to fail. This rules out every fixed bound in turn.</p>
 <p>The reverse direction uses a <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Delay.lean#L230">correction by suffixes</a> to show that a proof survives differentiation. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">technical note</a> gives the full argument and a sufficient condition using ordinary polynomial reductions.</p>
 </details>
-<h3>Two shortcuts we can rule out</h3>
-<p><strong>Just expand the grammar equations.</strong> The forest comparison has a guarded proof, yet no finite sum of ordinary contexts of its defining equations proves it. Lean checks a counterexample using shifts of infinite binary streams. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Shift.lean#L78">See the obstruction</a>.</p>
-<p><strong>Just add more factors.</strong> Another method breaks a stack into pieces called factors, each of which must consume at least one letter. For the forest example, no such family covering both variables can meet the required splitting rule, even if the family is infinite. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/FactorLimit.lean#L33">See the counterexample</a>.</p>
-<details><summary>Why the forest defeats both shortcuts</summary>
-<p>On binary streams let <i>L</i> delete the first bit and let <i>R</i> insert zero at the front. Then <i>LR</i> is the identity, whereas <i>RL</i> clears the first bit. Interpret the tree as <i>1 + L</i>, the forest as <i>1 + R</i>, the fork as zero and the leaf as the tree. These operators satisfy all defining equations. Yet the two products act differently on the stream of ones. A finite sum of ordinary consequences could never distinguish these interpretations.</p>
-<p>For the factor argument, both variables accept a single leaf. A valid splitting would imply that one variable was a product of the other with some extra factors. Zero extra factors would give equality of the variables, contradicted by two leaves. One or more proper factors would make the shortest word too long.</p>
+<details><summary>Why ordinary rewriting and factorization can fail</summary>
+<p>The forest example has a guarded proof. Yet the defining equations alone cannot prove the comparison by ordinary rewriting. Lean verifies a <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Shift.lean#L78">countermodel</a> in which those equations hold and the comparison fails.</p>
+<p>The same example defeats the <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/FactorLimit.lean#L33">splitting condition</a>. A tree and a forest both accept a single leaf, so neither can have an extra nonempty factor. They differ on two leaves, ruling out equality as well. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">proof guide</a> explains when splitting works.</p>
 </details>
-<h3>Where factors do work</h3>
-<p>If a comparison splits into paired products that preserve equality with the pending tails, follow an accepted word until one side finishes a factor. Cancellation leaves an equation indexed by the two original heads. Only one representative per ordered pair is needed. That accounts for the <i>m²</i> in the row bound.</p>
-<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/ProbeCheck.lean#L39">finite test</a> can combine observations from different letters by XOR. In the <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/ProbeExample.lean#L42">six-variable example</a>, it cancels a shared alternative and certifies compression for every stack pair. A <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/ProbeExample.lean#L61">direct proof</a> of the chosen comparison needs only three rows.</p>
-<p class="note open"><strong>The question still open here</strong> is whether every true comparison in the branching rule form can be compressed into a finite guarded proof. Neither counterexample settles that question.</p>
 </section>
 
 <section id="reproduce">
 <p class="kicker">07 &nbsp; / &nbsp; Check the evidence</p>
 <h2>Reproduce the results</h2>
-<p>The full checkout contains 59 Lean modules and four Python test suites. Lean verifies the theorems and the example certificates. The Python programs search for proofs and counterexamples. A bounded search that finds neither reports <code>unknown</code>.</p>
+<p>The verifier compiles 59 Lean modules and runs four Python test suites. A bounded Python search returns <code>unknown</code> if it finds neither a proof nor a distinguishing word.</p>
 <p>Use Lean 4.19.0 and Python 3.10 or newer. The repository pins the Lean version for elan. Both parts use their standard libraries.</p>
 <pre><code id="commands">git clone https://github.com/Spacedust9016/CFG1.git
 cd CFG1
@@ -439,19 +431,13 @@ python verify.py</code></pre>
 </ol>
 </section>
 <section id="roadmap">
-<p class="kicker">08 &nbsp; / &nbsp; Research roadmap</p>
-<h2>From a finite bound to an open conjecture</h2>
-<p>Each step changed what we could prove about infinitely many words. The filled points mark completed work. The open points mark research questions.</p>
+<p class="kicker">08 &nbsp; / &nbsp; Roadmap</p>
+<h2>What remains open?</h2>
 <ol class="road">
-<li><div class="smallcap">01 &nbsp;·&nbsp; Proved</div><h4>Bound the linear case</h4><p>Eliminate one variable at a time and keep the order of the suffixes. A finite bound makes the linear comparison decidable. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Bound.lean#L356">Bound.lean</a></p></li>
-<li><div class="smallcap">02 &nbsp;·&nbsp; Proved</div><h4>Check recursive comparisons</h4><p>Replace the fixed suffix with an ordered stack. Verify derivative certificates under arbitrary surrounding stacks. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Branch.lean#L253">Branch.lean</a></p></li>
-<li><div class="smallcap">03 &nbsp;·&nbsp; Proved</div><h4>Allow progress on either side</h4><p>Characterize agreement at every depth. Turn recursive claims into guarded proofs and show why ordinary rewriting can fail. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Guard.lean#L85">Guard.lean</a></p></li>
-<li><div class="smallcap">04 &nbsp;·&nbsp; Proved under a splitting condition</div><h4>Count the supporting equations</h4><p>Use a representative for each ordered pair of factors. Bound the number of rows and identify a precise limit of this method. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Compression.lean#L90">Compression.lean</a></p></li>
-<li><div class="smallcap">05 &nbsp;·&nbsp; Proved</div><h4>Handle three variables</h4><p>Combine the commuting and noncommuting cases to settle all single-start comparisons with three variables in total. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L85">Three.lean</a></p></li>
-<li><div class="smallcap">06 &nbsp;·&nbsp; Proved</div><h4>Read a whole block at once</h4><p>Separate competing products on carefully chosen words. Handle fixed arity per letter and forests with private leaves. <a href="#blocks">See the families</a></p></li>
-<li><div class="smallcap">07 &nbsp;·&nbsp; Proved</div><h4>Characterize failure</h4><p>Show that proofs survive taking derivatives. Follow an unproved comparison along an infinite input and characterize when it escapes every bound. <a href="#escape">See the argument</a></p></li>
-<li class="next"><div class="smallcap">08 &nbsp;·&nbsp; Next question</div><h4>Can repeated reductions force a return?</h4><p>Look for a bound that may depend on the input path. It would suffice to reach that bound again and again by reducing with earlier comparisons.</p></li>
-<li class="next"><div class="smallcap">09 &nbsp;·&nbsp; Open conjecture</div><h4>Does every true comparison compress?</h4><p>Prove the implication for unrestricted branching, or find an equal pair that has no finite guarded proof. A counterexample would limit this proof system and leave the wider decision problem open. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">Read the exact Lean goal</a>.</p></li>
+<li><h4>Linear grammars</h4><p>A <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">finite length bound</a> settles equivalence for the stated linear rules.</p></li>
+<li><h4>Recursive branching</h4><p>Finite guarded proofs suffice for <a href="#proof">three nonterminals with single starts</a> and for <a href="#blocks">fixed arity per letter</a>, among other cases.</p></li>
+<li><h4>What failure requires</h4><p>A true equality lacks a finite guarded proof exactly when it has an <a href="#escape">escaping path</a>.</p></li>
+<li class="next"><div class="smallcap">Open</div><h4>Can a true equality have an escaping path?</h4><p>Ruling out every such path would <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GuardSearch.lean#L35">prove compression</a>. One verified example would refute it.</p></li>
 </ol>
 </section>
 </article></div>
