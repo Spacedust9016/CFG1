@@ -20,12 +20,12 @@
 <body>
 <main>
   <h1>CFG1 in plain language</h1>
-  <p>Can two sets of rules produce exactly the same words? Assume each word has at most one parse under each set of rules.</p>
+  <p>Can two sets of rules produce exactly the same words? We assume each set of rules gives each word at most one parse tree.</p>
   <h2>Linear grammars</h2>
   <p>Each step leaves at most one symbol to expand. For the <a href="./#results">rules covered by the proof</a>, a finite test decides whether the languages agree. The words need no marker showing where their two sides meet.</p>
   <h2>Three nonterminals</h2>
-  <p>A step can leave several symbols to expand. When the two starts share a grammar with <a href="./#proof">three nonterminals in total</a> and every rule reads one letter, the comparison can still be decided.</p>
-  <aside>The general branching question remains open.</aside>
+  <p>A nonterminal is a symbol that can be replaced using a rule. Suppose one grammar has <a href="./#proof">three such symbols in total</a>. Each rule reads one letter and can leave several symbols to expand. We can decide whether two starting symbols generate exactly the same words.</p>
+  <aside>With more symbols, we still do not know whether every equality has a finite proof of this kind.</aside>
   <nav aria-label="Read more">
     <a href="./">Read the interactive explainer</a>
     <a href="https://github.com/Spacedust9016/CFG1/tree/main/lean">Browse the Lean files</a>

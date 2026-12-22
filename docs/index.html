@@ -221,8 +221,11 @@ a{text-decoration:none}details p,.verdict{font-size:10pt}
 <section id="results">
 <p class="kicker" id="series">01 &nbsp; / &nbsp; Linear grammars</p>
 <h2>Comparing words without a marker</h2>
-<p>Two grammars can produce <code>ab</code> in different ways. One uses <i>S → aT, T → b</i>. The other uses <i>R → Ub, U → a</i>. Marking the position before the last rule’s output gives <code>a#b</code> and <code>#ab</code>. Comparing those marked words would give the wrong answer for the original grammars.</p>
-<p>For the rules below, the Lean theorem gives a finite test on the original words. Both starts must be unambiguous, meaning each word has at most one parse from each start.</p>
+<p>A grammar builds words by replacing symbols. Capital letters stand for symbols we can expand, called <em>nonterminals</em>. Lowercase letters stay in the word. In a linear grammar, each rule leaves at most one nonterminal to expand.</p>
+<p>Start with <i>S</i> or <i>R</i>. Both paths produce only <code>ab</code>.</p>
+<div class="equation">S ⇒ aT ⇒ ab &nbsp; &nbsp; R ⇒ Ub ⇒ ab</div>
+<p>The last step adds <code>b</code> on the first path and <code>a</code> on the second. Insert a marker just before that final contribution and the words become <code>a#b</code> and <code>#ab</code>. The marker creates a difference that the original words did not have.</p>
+<p>The test compares the original words. It assumes each word has at most one parse tree from each start. This is called <em>unambiguity</em>. The allowed rules are shown below, with <code>|</code> separating alternatives.</p>
 <div class="equation">X → u &nbsp; | &nbsp; aYv &nbsp; | &nbsp; Yv</div>
 <p>Here <i>a</i> is one letter and <i>u</i> and <i>v</i> are strings of letters. The last rule requires a nonempty <i>v</i>. If the languages differ, the proof bounds how long the shortest distinguishing word can be.</p>
 <p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/GeneralLinear.lean#L164">Lean theorem</a> starts with these rules. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md">linear guide</a> explains the conversion from other forms separately.</p>
@@ -230,29 +233,30 @@ a{text-decoration:none}details p,.verdict{font-size:10pt}
 <section id="proof">
 <p class="kicker">02 &nbsp; / &nbsp; Recursive branching</p>
 <h2>Three nonterminals in total</h2>
-<p>Suppose the joint grammar has just <i>X, Y, Z</i>. Each rule reads one letter, then leaves any number of symbols to expand. We compare the single starts <i>X</i> and <i>Y</i>.</p>
-<p>The proof counts parses modulo two. For an unambiguous start, a count of one means the word belongs to the language and zero means it does not.</p>
-<p id="guard"><span id="blocks"></span>If the counts agree on every word, the two starts have the same value. That leaves at most two distinct generators. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">two-generator argument</a> gives a finite set of equations from which the equality follows.</p>
-<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L85">result in Lean</a> guarantees a finite guarded proof. Each recursive use of a claim adds at least one symbol around it. Searching for a proof and a distinguishing word in parallel therefore settles the comparison under the unambiguity assumption.</p>
+<p>Both starts belong to one grammar with three nonterminals, <i>X</i>, <i>Y</i> and <i>Z</i>. Each rule reads one letter and leaves zero or more nonterminals to expand. Can we tell whether starting from <i>X</i> gives the same words as starting from <i>Y</i>?</p>
+<p>For each word, the proof records whether the number of parses is even or odd. Under unambiguity the only possibilities are zero and one, so this tells us exactly which words each start accepts.</p>
+<p id="guard"><span id="blocks"></span>Suppose the starts agree. Then <i>Y</i> can stand in for <i>X</i> in the equations, leaving only <i>Y</i> and <i>Z</i>. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/COMPRESSION.md">two-generator argument</a> shows that finitely many equations suffice to prove the equality.</p>
+<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Three.lean#L85">proof is guarded</a>. To reuse a claim recursively, we must add a symbol on at least one side. That symbol must consume input, so the recursive claim only needs to cover shorter words.</p>
+<p>The search does not assume the starts agree. It looks for both a proof and a word that distinguishes them. With three nonterminals, one of those searches must succeed.</p>
 </section>
 <section id="example">
 <p class="kicker">Example</p>
 <h2>One word, two trees</h2>
-<p>This example has four variables and its own proof. Let <i>b</i> stand for a leaf and <i>a</i> for a fork. A tree written in prefix order starts with its root. The green grammar expands both children immediately. The red grammar uses the next letter to decide whether the first child is a leaf or a fork.</p>
+<p>The two trees at the top use <strong>four</strong> nonterminals, so this example needs its own proof. Here <i>b</i> means a leaf and <i>a</i> means a fork. The green grammar creates both children at once. The red grammar waits for the next letter to tell it what the first child is.</p>
 <div class="lab" id="treeLab">
 <div class="labtop"><span class="smallcap">Compare the rules</span>
 <div class="switch nojs" role="group" aria-label="Last production"><button type="button" data-mode="0" aria-pressed="true">Original</button><button type="button" data-mode="1" aria-pressed="false">Remove a child</button></div></div>
 <div class="example"><div class="rules"><span>X → b &nbsp;|&nbsp; aXX</span></div>
 <div class="rules"><span>Y → b &nbsp;|&nbsp; aZ &nbsp;|&nbsp; aT</span><span>Z → bY</span><span id="branch">T → aYYY</span></div></div>
-<div class="verdict" aria-live="polite"><strong id="verdict">Equal on all words.</strong> <span id="explain">Lean checks a four-row proof. Both starts accept aabbb and reject aabb.</span></div>
+<div class="verdict" aria-live="polite"><strong id="verdict">Equal on all words.</strong> <span id="explain">Both starts accept aabbb and reject aabb. Try removing a child.</span></div>
 <details><summary>Inspect the derivations</summary><div id="steps"><p><code>X ⇒ aXX ⇒ aaXXX ⇒ aabXX ⇒ aabbX ⇒ aabbb</code></p><p><code>Y ⇒ aT ⇒ aaYYY ⇒ aabYY ⇒ aabbY ⇒ aabbb</code></p></div></details>
 </div>
 <p>When the first child is a fork, <i>T</i> must handle its two children and the original second child. Removing one <i>Y</i> lets the red grammar finish early on <code>aabb</code>. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Trees.lean">Check the example in Lean</a>.</p>
 </section>
 <section id="roadmap">
 <p class="kicker" id="limits">Open question</p>
-<h2>Does every true equality have a finite guarded proof?</h2>
-<p id="escape">With more nonterminals, identifying two equal starts can still leave three or more generators. The argument above stops there. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">technical note</a> describes what a counterexample would require.</p>
+<h2>What happens with more nonterminals?</h2>
+<p id="escape">The four-symbol example has a proof. Does <em>every</em> equal pair of unambiguous starts have a finite guarded proof under these branching rules? With four or more symbols, merging two equal starts can leave more than two. The argument above no longer applies. <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">What would a counterexample require?</a></p>
 <p id="references"><a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md#historical-context">Earlier work on linear grammars</a></p>
 <p id="reproduce"><a href="https://github.com/Spacedust9016/CFG1#verify-locally">Verify the proofs locally</a></p>
 </section>
@@ -299,7 +303,7 @@ function example(bad){
   lab.classList.toggle('changed',bad);
   one('#branch').textContent='T → '+G.T[0];
   one('#verdict').textContent=bad?'Different on '+w+'.':'Equal on all words.';
-  one('#explain').textContent=bad?'The red grammar finishes. The green grammar needs another tree.':'Lean checks a four-row proof. Both starts accept aabbb and reject aabb.';
+  one('#explain').textContent=bad?'The red grammar finishes. The green grammar needs another tree.':'Both starts accept aabbb and reject aabb. Try removing a child.';
   one('#steps').replaceChildren();
   for(const path of [x,y]){
     const p=document.createElement('p'),c=document.createElement('code');

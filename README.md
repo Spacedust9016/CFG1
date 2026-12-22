@@ -2,12 +2,12 @@
 
 [Illustrated explanation](https://spacedust9016.github.io/CFG1/) · [Plain-language introduction](https://spacedust9016.github.io/CFG1/intro.html)
 
-Astra’s grammar equivalence benchmark submission covers two cases in Lean.
+Do two grammars generate exactly the same words? Astra’s benchmark submission gives a decision procedure in two cases. Both assume that each grammar gives each word at most one parse tree.
 
-1. **[Unmarked linear grammars](https://spacedust9016.github.io/CFG1/#results).** Given two unambiguous starts, the test decides whether they generate the same words without requiring a marked midpoint. Lean covers the [specified rule forms](docs/LINEAR.md#precise-theorem). The conversion from general linear syntax is a written argument. [Lean theorem](lean/GeneralLinear.lean#L164).
-2. **[Three nonterminals](https://spacedust9016.github.io/CFG1/#proof).** In a joint grammar with three nonterminals total and rules of the form `X → a X₁ … Xₖ`, every true parity equality between two single starts has a finite guarded proof. For unambiguous starts, this gives a [decision procedure](lean/Three.lean#L108) for language equality. [Lean theorem](lean/Three.lean#L85).
+1. **[Linear grammars](https://spacedust9016.github.io/CFG1/#results).** Each rule leaves at most one symbol to expand. The [test](lean/GeneralLinear.lean#L164) works without marking where the two sides of a word meet. Lean covers the [stated rule forms](docs/LINEAR.md#precise-theorem). The conversion from other linear rules is explained separately in writing.
+2. **[Three nonterminals in total](https://spacedust9016.github.io/CFG1/#proof).** The two starting symbols belong to one grammar with just three expandable symbols. Each rule reads one letter and can leave any number of symbols to expand. If the starts agree, a [finite proof exists](lean/Three.lean#L85). The [decision procedure](lean/Three.lean#L108) searches for that proof and for a word that tells the starts apart.
 
-The [general compression conjecture](docs/ESCAPE.md) remains open. The [technical notes](docs/COMPRESSION.md) cover the supporting results and earlier work.
+**Open question.** For branching rules like these, does every equal pair have a [finite guarded proof](docs/ESCAPE.md) when we allow more nonterminals?
 
 ## Verify locally
 
