@@ -9,6 +9,14 @@ Do two grammars generate exactly the same words? Astra’s benchmark submission 
 
 **Open question.** For branching rules like these, does every equal pair have a [finite guarded proof](docs/ESCAPE.md) when we allow more nonterminals?
 
+## Theorem U · Exact cutoff for unary grammars
+
+For two unambiguous grammars over a one-letter alphabet in the [specified normal form](theorem-u/README.md#scope), let each grammar have at most **n** nonterminals, with **n ≥ 2**. Agreement at every length from zero through **3 · 2^(n−2)** guarantees agreement forever. For every n, some pair first differs at exactly that length.
+
+The [Lean proof](theorem-u/UnarySharp.lean#L35) establishes both the upper bound and its optimality. DeepSeek supplied the upper-bound argument. Astra supplied the matching examples and the Lean formalization.
+
 ## Verify locally
 
 With Lean 4.19.0 and Python 3.10 or newer, run `python verify.py` from the repository root. Use `python verify.py --lean /path/to/lean` to specify the executable.
+
+Theorem U has a [separate verification procedure](theorem-u/README.md#reproduce) pinned to Lean 4.37.0. Run `python theorem-u/verify.py` for its clean build, axiom audit and independent Nanoda check.

@@ -1,0 +1,100 @@
+Theorem U | clean build from source | SHA-256
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+acd642f166d03c9ef2a48e669c2a41e42e44c68ac0e1bfe32b349dce05fd0eee  lakefile.toml
+3bb0699e3f958a2492295ad31a046dc9a432491e1a01df235ae4a316e307e074  lake-manifest.json
+c8e5236b7bd7731416882b8e842ad18b6f04509f33507f6b065fd802750ca7af  UnarySharp.lean
+fbaebe7a8d9e3bb364cd0fe88b1ab498533ad2102b982b8556d43177d1542146  Audit.lean
+04479cc0a2810414e8ecf48009b4543206882dbb9702a9c73832b5f46fc17287  UnarySharp/Examples.lean
+562123c5f9fffa7c8d21d27162b2a366751be55065c229b4b514bb4bd7dbaacb  UnarySharp/Grammar.lean
+6df2bbaff9dd0964a6fd1031b137d988374167693c6d0b85c903ac260bca7ef3  UnarySharp/Recurrence.lean
+c9b5767947301ba703246c195f8bb9e01abf4f07d5e9522e716035681bba80c9  UnarySharp/Streams.lean
+dc4615255ca0927b87833a7c8a8803a00f77dd672acea90aa8c5ef6f33230a87  UnarySharp/Upper.lean
+
+$ lean --version
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+
+$ lake build
+✔ [3/15] Built UnarySharp.Streams (47s)
+✔ [5/15] Built UnarySharp.Grammar (47s)
+✔ [7/15] Built UnarySharp.Recurrence (2.9s)
+✔ [9/15] Built UnarySharp.Upper (2.8s)
+✔ [11/15] Built UnarySharp.Examples (2.9s)
+✔ [13/15] Built UnarySharp (2.8s)
+Build completed successfully (15 jobs).
+
+$ leanchecker -v UnarySharp
+replaying UnarySharp
+replaying UnarySharp.Upper
+replaying UnarySharp.Streams
+replaying UnarySharp.Recurrence
+replaying UnarySharp.Grammar
+replaying UnarySharp.Examples
+
+$ lean --trust=0 -DwarningAsError=true Audit.lean
+def UnarySharp.Sufficient : Nat → Nat → Prop :=
+fun n D =>
+  ∀ {V W : Type} (g : Grammar V) (h : Grammar W),
+    g.vars.length ≤ n →
+      h.vars.length ≤ n →
+        g.Unambiguous →
+          h.Unambiguous → (¬∀ (i : Nat), g.Accepts i ↔ h.Accepts i) → ∃ i, i ≤ D ∧ ¬(g.Accepts i ↔ h.Accepts i)
+def UnarySharp.Attained : Nat → Nat → Prop :=
+fun n D =>
+  ∃ g h,
+    g.vars.length = n ∧
+      h.vars.length = n ∧
+        g.Unambiguous ∧
+          h.Unambiguous ∧ (∀ (i : Nat), i < D → (g.Accepts i ↔ h.Accepts i)) ∧ ¬(g.Accepts D ↔ h.Accepts D)
+UnarySharp.theorem_U (n : Nat) (hn : 2 ≤ n) : Sufficient n (3 * 2 ^ (n - 2)) ∧ Attained n (3 * 2 ^ (n - 2))
+UnarySharp.optimal (n D : Nat) (hn : 2 ≤ n) : Sufficient n D ↔ 3 * 2 ^ (n - 2) ≤ D
+UnarySharp.word_cutoff {V W : Type} {n : Nat} (hn : 2 ≤ n) (g : Grammar V) (h : Grammar W) (sg : g.vars.length ≤ n)
+  (sh : h.vars.length ≤ n) (ug : g.Unambiguous) (uh : h.Unambiguous) :
+  (∀ (w : List Unit), g.Accepts w.length ↔ h.Accepts w.length) ↔
+    ∀ (w : List Unit), w.length ≤ 3 * 2 ^ (n - 2) → (g.Accepts w.length ↔ h.Accepts w.length)
+'UnarySharp.Grammar.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.Grammar.window_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.agree_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.distinguishing_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.theorem_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySharp.word_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ leanexport UnarySharp -- UnarySharp.theorem_U UnarySharp.optimal UnarySharp.word_cutoff
+
+$ leanchecker --from-export U.export
+Lean default kernel accepts the solution
+
+$ nanoda_bin nanoda.json
+theorem UnarySharp.theorem_U (n : Nat) (hn : LE.le (OfNat.ofNat 2) n) :
+  And (UnarySharp.Sufficient n (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) (HSub.hSub n (OfNat.ofNat 2)))))
+    (UnarySharp.Attained n (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) (HSub.hSub n (OfNat.ofNat 2))))) :=
+  _
+
+theorem UnarySharp.optimal (n D : Nat) (hn : LE.le (OfNat.ofNat 2) n) :
+  Iff (UnarySharp.Sufficient n D)
+    (LE.le (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) (HSub.hSub n (OfNat.ofNat 2)))) D) :=
+  _
+
+theorem UnarySharp.word_cutoff :
+  forall {V W : Type 0} {n : Nat},
+  LE.le (OfNat.ofNat 2) n → (forall (g : UnarySharp.Grammar V) (h : UnarySharp.Grammar W),
+  LE.le (List.length (UnarySharp.Grammar.vars g)) n → LE.le (List.length (UnarySharp.Grammar.vars h)) n →
+  UnarySharp.Grammar.Unambiguous g → UnarySharp.Grammar.Unambiguous h → Iff
+    (forall (w : List Unit),
+    Iff (UnarySharp.Grammar.Accepts g (List.length w)) (UnarySharp.Grammar.Accepts h (List.length w)))
+    (forall (w : List Unit),
+    LE.le (List.length w) (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) (HSub.hSub n (OfNat.ofNat 2)))) → Iff
+      (UnarySharp.Grammar.Accepts g (List.length w)) (UnarySharp.Grammar.Accepts h (List.length w)))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2277 declarations with no errors
+
+PASS | clean build, module replay, axiom audit, export replay and Nanoda
