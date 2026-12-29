@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbf9f2">
 <title>When do two grammars agree? — CFG1</title>
-<meta name="description" content="An illustrated explainer about unambiguous grammar equivalence, finite guarded proofs and the three-nonterminal result.">
+<meta name="description" content="Explore three Lean-verified results on grammar equivalence, including DeepSeek’s sharp unary cutoff, and how CFG1 used AI to find and test proofs.">
 <link rel="canonical" href="https://spacedust9016.github.io/CFG1/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313635c'/%3E%3Cpath d='M6 24L16 7L26 24M16 7V24' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -153,17 +153,18 @@ a{text-decoration:none}details p,.verdict{font-size:10pt}
 <a class="skip" href="#paper">Skip to explainer</a><div id="progress" aria-hidden="true"></div>
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="CFG1 home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 28L18 7L31 28M18 7V28" fill="none" stroke="#13635c" stroke-width="2"/><g fill="#13635c"><circle cx="18" cy="7" r="5"/><circle cx="5" cy="28" r="4"/><circle cx="31" cy="28" r="4"/></g><circle cx="18" cy="28" r="4" fill="#b34027"/></svg>CFG1<span>Formal languages</span></a>
-<nav class="links" aria-label="Main"><a href="#results">Linear</a><a href="#proof">Branching</a><a href="#roadmap">Open question</a>
+<nav class="links" aria-label="Main"><a href="#results">Linear</a><a href="#proof">Branching</a><a href="theorem-u.html">Theorem U</a><a href="#discovery">AI &amp; discovery</a>
 <a class="git" href="https://github.com/Spacedust9016/CFG1">GitHub <span aria-hidden="true">↗</span></a>
 <button type="button" class="icon nojs" id="print" title="Print or save as PDF" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></button>
 </nav></div></header>
 <main class="wrap" id="paper">
 <div class="hero">
 <div>
-<div class="eyebrow">Grammar equivalence &nbsp;/&nbsp; Two results</div>
+<div class="eyebrow">Grammar equivalence &nbsp;/&nbsp; Three results</div>
 <h1>When do two<br>grammars <em>agree?</em></h1>
 <p class="deck">One word can show that two grammars differ. What would it take to prove that they agree on <em>every</em> word?</p>
-<div class="actions"><a class="btn" href="#results">Read the two results <span aria-hidden="true">↓</span></a><a class="linkbtn" href="#example">Try the example <span aria-hidden="true">↘</span></a></div>
+<div class="actions"><a class="btn" href="theorem-u.html">Explore Theorem U <span aria-hidden="true">→</span></a><a class="linkbtn" href="#results">Read all three results <span aria-hidden="true">↓</span></a></div>
+<p style="margin:20px 0 0"><small><a href="#discovery">How we used AI</a> to find examples and build proofs in Lean.</small></p>
 
 </div>
 <figure class="plate">
@@ -214,7 +215,9 @@ a{text-decoration:none}details p,.verdict{font-size:10pt}
 <a href="#results">Linear grammars</a>
 <a href="#proof">Three nonterminals</a>
 <a href="#example">Example</a>
+<a href="#unary">Theorem U</a>
 <a href="#roadmap">Open question</a>
+<a href="#discovery">AI &amp; discovery</a>
 <select aria-label="Jump to a section" id="jump"><option value="top">Contents</option></select>
 </nav>
 <article>
@@ -253,12 +256,27 @@ a{text-decoration:none}details p,.verdict{font-size:10pt}
 </div>
 <p>When the first child is a fork, <i>T</i> must handle its two children and the original second child. Removing one <i>Y</i> lets the red grammar finish early on <code>aabb</code>. <a href="https://github.com/Spacedust9016/CFG1/blob/main/lean/Trees.lean">Check the example in Lean</a>.</p>
 </section>
+<section id="unary">
+<p class="kicker">03 &nbsp; / &nbsp; DeepSeek’s Theorem U</p>
+<h2>One letter gives an exact stopping point</h2>
+<p>With just the letter <i>a</i>, there is only one word of each length. Suppose two unambiguous grammars each have at most <i>n</i> nonterminals, with <i>n</i> ≥ 2, in the <a href="theorem-u.html#statement">binary rule format</a>. To prove they agree forever, it suffices to compare lengths from zero through</p>
+<div class="equation">D(n) = 3 · 2<sup>n−2</sup>.</div>
+<p>With four nonterminals per grammar, the answer is <strong>12</strong>. One grammar can accept only length 8 while the other accepts 8, 12, 16 and so on. They agree through 11. Theorem U proves that no pair in this class can first differ later than 12.</p>
+<a class="btn" href="theorem-u.html">Change the grammar size and see the proof <span aria-hidden="true">→</span></a>
+</section>
 <section id="roadmap">
 <p class="kicker" id="limits">Open question</p>
 <h2>What happens with more nonterminals?</h2>
 <p id="escape">The four-symbol example has a proof. Does <em>every</em> equal pair of unambiguous starts have a finite guarded proof under these branching rules? With four or more symbols, merging two equal starts can leave more than two. The argument above no longer applies. <a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/ESCAPE.md">What would a counterexample require?</a></p>
 <p id="references"><a href="https://github.com/Spacedust9016/CFG1/blob/main/docs/LINEAR.md#historical-context">Earlier work on linear grammars</a></p>
 <p id="reproduce"><a href="https://github.com/Spacedust9016/CFG1#verify-locally">Verify the proofs locally</a></p>
+</section>
+<section id="discovery">
+<p class="kicker">Research process</p>
+<h2>Discovery with AI</h2>
+<p>CFG1 is an AI-assisted investigation of a question in formal language theory. Given two grammars that each parse a word at most once, can we always decide whether they generate the same language? Our <a href="https://github.com/Spacedust9016/CFG1">public research repository</a> records the cases we can prove, the code that checks them and the questions that remain.</p>
+<p>For Theorem U, Astra found a pair of grammars that delays the first difference. DeepSeek showed why no pair could delay it longer. Astra then developed a separate proof with binary sequences and formalized both directions in Lean. An independent checker, Nanoda, checked the exported proof.</p>
+<p><a href="theorem-u.html#discovery">Follow the discovery and verification</a> · <a href="https://github.com/Spacedust9016/CFG1/tree/main/theorem-u">Inspect the proof files</a></p>
 </section>
 </article></div>
 <footer class="foot"><strong>CFG1</strong><a href="https://github.com/Spacedust9016/CFG1">Repository ↗</a><a href="#top">Back to the trees ↑</a></footer>

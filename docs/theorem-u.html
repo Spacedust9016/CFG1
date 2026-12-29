@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf9f2">
+<title>DeepSeek’s Theorem U · The last length to check — CFG1</title>
+<meta name="description" content="Explore the exact unary grammar cutoff, build the pair that attains it, and follow the generating-function argument and the independent Lean proof.">
+<link rel="canonical" href="https://spacedust9016.github.io/CFG1/theorem-u.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313635c'/%3E%3Cpath d='M6 24L16 7L26 24M16 7V24' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="theorem-u.css">
+<script defer src="theorem-u.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to proof guide</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M5 28L18 7L31 28M18 7V28" fill="none" stroke="#13635c" stroke-width="2"/><g fill="#13635c"><circle cx="18" cy="7" r="5"/><circle cx="5" cy="28" r="4"/><circle cx="31" cy="28" r="4"/></g><circle cx="18" cy="28" r="4" fill="#b34027"/></svg>CFG1<span>Formal languages</span></a>
+<nav aria-label="Main"><a href="./">All results</a><a href="#upper">Proof</a><a href="#discovery">AI &amp; discovery</a><a href="https://github.com/Spacedust9016/CFG1/tree/main/theorem-u">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="hero">
+<div>
+<p class="label eyebrow">DeepSeek’s Theorem U</p>
+<h1>The last length<br> <em>to check</em></h1>
+<p class="lead">Two grammars can agree on every short word and still disagree later. With just one letter, we can say exactly how long that agreement can last.</p>
+<div class="formula" aria-label="D of n equals three times two to the power n minus two">D(n) = 3 · 2<sup>n−2</sup></div>
+<p class="sub">For <i>n</i> ≥ 2 nonterminals per grammar, under the <a href="#statement">rules below</a>.</p>
+<a class="btn" href="#sharp">Follow the proof ↓</a>
+</div>
+<figure class="experiment" aria-labelledby="experiment-title">
+<figcaption id="experiment-title" class="label">Two grammars at the limit</figcaption>
+<div class="control" hidden>
+<label for="size">Nonterminals per grammar</label>
+<button id="less" type="button" aria-label="Decrease number of nonterminals">−</button>
+<output id="n" for="size">4</output>
+<button id="more" type="button" aria-label="Increase number of nonterminals">+</button>
+<input type="range" min="2" max="30" value="4" id="size" step="1">
+</div>
+<noscript><p>Example with four nonterminals per grammar.</p></noscript>
+<div class="plot" aria-hidden="true">
+<div class="plotname">Word length</div>
+<div class="tracks">
+<div class="band"></div>
+<div class="axis"><span>0</span><span data-len="1">4</span><span data-len="2">8</span><span data-len="3">12</span><span data-len="4">16</span></div>
+<div class="track"><b>G₁</b><i></i><i></i><i class="yes"></i><i></i><i></i></div>
+<div class="track"><b>G₂</b><i></i><i></i><i class="yes"></i><i class="yes hit"></i><i class="yes"></i></div>
+<div class="arrow">↑</div>
+</div>
+</div>
+<div class="key" aria-hidden="true"><span>○ Reject</span><span>● Accept</span><span>● First difference</span></div>
+<div class="verdict" role="status" aria-atomic="true">
+<span class="label">First difference</span>
+<strong id="endpoint">12</strong>
+<p id="explanation">Both accept 8 and reject every other length below 12. Only G₂ accepts 12.</p>
+</div>
+<p class="sub" id="scale">The dots are 4 letters apart. Both grammars reject every length between dots.</p>
+</figure>
+</div>
+
+<div class="layout">
+<nav class="rail" aria-label="Proof guide">
+<span class="label">In this proof</span>
+<a href="#statement">01 &nbsp; The statement</a>
+<a href="#sharp">02 &nbsp; The example</a>
+<a href="#upper">03 &nbsp; The upper bound</a>
+<a href="#lean">04 &nbsp; The Lean proof</a>
+<a href="#meaning">05 &nbsp; Why it matters</a>
+<a href="#discovery">06 &nbsp; AI &amp; discovery</a>
+<a href="#verify">07 &nbsp; Verify the result</a>
+</nav>
+<article>
+<section id="statement">
+<p class="label">01 &nbsp; / &nbsp; The statement</p>
+<h2>One letter, one word per length</h2>
+<p>Over the alphabet {<i>a</i>}, the only word of length four is <code>aaaa</code>. A grammar can therefore describe its whole language with a sequence of yes or no answers, one for each length. A <em>distinguishing word</em> gets a yes from one grammar and a no from the other.</p>
+<p class="callout"><strong>Theorem U.</strong> Let each of two unambiguous unary grammars have at most <i>n</i> nonterminals, with <i>n</i> ≥ 2. Under the rules below, the grammars generate the same language if and only if they agree at every length from 0 through <strong>3 · 2<sup>n−2</sup></strong>, inclusive. For every <i>n</i>, some pair first disagrees at the endpoint.</p>
+<p>A nonterminal is a symbol that a grammar can expand. Count the start symbol in each grammar. The allowed rules are</p>
+<div class="math">A → a &nbsp; &nbsp; A → B &nbsp; &nbsp; A → BC</div>
+<p>Unit rules <i>A → B</i> cannot form a cycle. A separate flag records whether the empty word belongs to the language. Internal subtrees always have positive length. The start may occur on a right-hand side. Unambiguity means that each word has at most one parse tree from the start, including all unit steps.</p>
+<p>These conventions determine what a single nonterminal can encode. If a rule could write a million letters directly, counting nonterminals alone would miss that cost.</p>
+</section>
+<section id="sharp">
+<p class="label">02 &nbsp; / &nbsp; Sharpness</p>
+<h2>How to hide a difference until the last word</h2>
+<p>Take four nonterminals. Use the first three to build a block <i>T</i>. Each new rule makes two copies of the previous block.</p>
+<figure class="blocks">
+<div><code>A₀ → a</code><span><b>a</b></span></div>
+<div><code>A₁ → A₀ A₀</code><span><b>aa</b></span></div>
+<div><code>T → A₁ A₁</code><span><b>aaaa</b></span></div>
+<div><code>S → T T</code><span><b>aaaa</b><b>aaaa</b></span></div>
+<div><code>S → S T</code><span><b>aaaa</b><b>aaaa</b><b>aaaa</b></span></div>
+<figcaption>The first four rules are shared. Only the second grammar has the final rule. Using it once adds the third block.</figcaption>
+</figure>
+<p>The first grammar accepts only length 8. The second can append another four letters as often as it likes. Its accepted lengths are 8, 12, 16, 20, … . A word’s length determines exactly how many times the extra rule was used, so each accepted word still has a unique parse.</p>
+<p>For any <i>n</i>, give the block chain <i>n</i>−1 nonterminals, starting with one letter and doubling <i>n</i>−2 times. The block length is <i>B</i> = 2<sup>n−2</sup>. Reserve the last nonterminal for <i>S</i>. The first grammar accepts just 2<i>B</i>. The second accepts every multiple of <i>B</i> from 2<i>B</i> on. Their first disagreement is exactly <strong>3<i>B</i></strong>.</p>
+<p><a href="#top">Try another size ↑</a> &nbsp; · &nbsp; <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp/Examples.lean">See the construction in Lean ↗</a></p>
+</section>
+<section id="upper">
+<p class="label">03 &nbsp; / &nbsp; The upper bound</p>
+<h2>Why no pair can wait longer</h2>
+<p>The example shows that any smaller cutoff fails. DeepSeek’s argument for the other direction asks how much information is needed to describe an infinite sequence of membership answers. Here is a derivation using generating functions and a determinant.</p>
+<h3>First, separate the finite parts</h3>
+<p>Compare the empty-word flags first. For the positive lengths, discard symbols that cannot occur in a successful parse. Eliminate acyclic unit rules by copying reachable non-unit alternatives. This adds no nonterminals. Every copied parse expands to an original one, so two different parses would violate unambiguity. Every useful nonterminal also has unique parses, since we can place it back into a successful start tree.</p>
+<p>Call a nonterminal finite if it generates finitely many words. Write <i>f</i> for the number of finite nonterminals and <i>r</i> for the remaining ones. A tree below a finite symbol can contain only finite symbols. Repeating one along a path would let us repeat a context that adds a positive number of letters. That would generate infinitely many lengths.</p>
+<p>So each path has at most <i>f</i> nonterminals. A binary tree of that height yields at most <strong>M = 2<sup>f−1</sup></strong> letters. If the positive language is empty, use the zero series. If all its symbols are finite, its greatest length is at most 2<sup>n−1</sup> = 2<i>B</i>.</p>
+<h3>Two infinite children would break uniqueness</h3>
+<p>Suppose a useful rule <i>A → XY</i> had two infinite children. Each child has parse trees of unbounded height. A repeated nonterminal on a path gives a context we can repeat. So the left child can generate lengths <i>x, x+p, x+2p, …</i> and the right one <i>y, y+q, y+2q, …</i>, with positive steps <i>p</i> and <i>q</i>.</p>
+<div class="math">(x + pq) + y &nbsp; = &nbsp; x + (y + pq)</div>
+<p>Increase the left side by <i>pq</i>, or increase the right by the same amount. The two splits give the very same unary word with different parse trees. Unambiguity rules that out. Thus each binary rule has <strong>at most one infinite child</strong>. When <i>r</i> is positive there must also be at least one finite symbol, since a long parse needs a binary split.</p>
+<h3>Turn that restriction into a degree bound</h3>
+<p>For a symbol <i>A</i>, put a term <i>z<sup>j</sup></i> in its series for each positive length <i>j</i> it accepts. Multiplication joins children and adds their lengths. Addition combines alternatives. By uniqueness the resulting coefficients are exactly zero or one.</p>
+<p>Collect the <i>r</i> infinite series in a column <i>X</i>. Rules with no infinite child contribute a polynomial column <i>b</i> of degree at most 2<i>M</i>. A rule with one infinite child multiplies that series by the finite sibling’s polynomial, of degree at most <i>M</i>. Collect these coefficients in a matrix <i>C</i>.</p>
+<div class="math">X = b + CX &nbsp; ⇒ &nbsp; (I − C)X = b</div>
+<p>Each sibling contributes a positive length, so <i>C</i>(0) = 0. Cramer’s rule writes the start series as <i>P/Q</i> with <i>Q</i> = det(<i>I − C</i>) and <i>Q</i>(0) = 1. Each determinant term uses one entry from each column. In the numerator one column is replaced by <i>b</i>.</p>
+<div class="math">deg Q ≤ rM ≤ B<br>deg P ≤ (r−1)M + 2M = (r+1)M ≤ 2B</div>
+<p>For the last inequalities use <i>r</i> ≤ 2<sup>r−1</sup>, <i>r</i>+1 ≤ 2<sup>r</sup> and <i>f</i>+<i>r</i> ≤ <i>n</i>. The finite case meets the same bounds with <i>Q</i> = 1.</p>
+<h3>Compare the two grammars</h3>
+<p>Subtract the two series. The numerator of their difference is</p>
+<div class="math">P₁Q₂ − P₂Q₁.</div>
+<p>Its degree is at most 2<i>B</i> + <i>B</i> = 3<i>B</i>. The denominator has constant term one, so it preserves the first nonzero coefficient. If the languages differ, that coefficient must appear by length 3<i>B</i>. The third block in our example reaches this limit exactly.</p>
+</section>
+<section id="lean">
+<p class="label">04 &nbsp; / &nbsp; Machine-checked argument</p>
+<h2>Lean reaches the same bound with bits</h2>
+<p>The formalization uses a second route. Write one bit for each length, with 1 for acceptance and 0 for rejection. Combine the two grammars by exclusive OR (XOR). A 1 in this new sequence marks a disagreement.</p>
+<ol>
+<li><strong>Classify the symbols.</strong> The <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp/Grammar.lean">tree argument</a> uses a pumpable progression of lengths to recognize unbounded growth. It also proves the finite tree bound. The code accounts for unused variables and handles unit steps directly.</li>
+<li><strong>Build a moving window.</strong> In a parse longer than 2<i>M</i>, a binary split must have one infinite child. Its finite sibling contributes between 1 and <i>M</i> letters. The next membership bit therefore depends on the preceding <i>M</i> positions across the infinite symbols. Distinct alternatives for the same length cannot overlap, so XOR implements their union. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp/Recurrence.lean">recurrence</a> handles unit steps by decreasing their rank.</li>
+<li><strong>Count the sequences.</strong> For an infinite start, take a prefix through length <i>c</i> = <i>M</i>. For each of the <i>r</i> infinite symbols, keep the membership sequences starting at lengths <i>M</i>+1 through 2<i>M</i>. That gives <i>d</i> = <i>rM</i> sequences. Dropping the first bit shifts each sequence to the next one. For the last sequence of each symbol, the recurrence expresses its shift as an XOR of sequences we already have. The same argument works if we move the whole window later.</li>
+<li><strong>Bound the first 1.</strong> Consider any XOR of these sequences whose first 1 is at index <i>k</i>, counting from zero. The original and its first <i>k</i> shifts have their first 1s in different positions. In any nonempty selection the earliest 1 survives XOR, so these <i>k</i>+1 sequences are linearly independent. Since all are generated by just <i>d</i> sequences, <i>k</i> &lt; <i>d</i>. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp/Streams.lean">Lean proof</a> carries out this elimination using XOR.</li>
+<li><strong>Align the tails.</strong> An infinite start has <i>c</i> ≤ <i>B</i> and <i>d</i> ≤ <i>B</i>. A finite start needs at most 2<i>B</i> initial lengths and then has a zero tail, so <i>d</i> = 0. Both cases satisfy <i>c</i> + <i>d</i> ≤ 2<i>B</i>. Start both tails just after the longer initial range. Its grammar costs at most 2<i>B</i> including its generators. The other adds at most <i>B</i> generators.</li>
+</ol>
+<div class="math">max(c₁, c₂) + d₁ + d₂ ≤ 3B</div>
+<p>The XOR of the two aligned tails uses at most <i>d</i>₁ + <i>d</i>₂ generators. If it ever differs from zero, its first 1 must appear within that many positions. The <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp/Upper.lean">combined bound</a> includes the endpoint because the tail begins one position after the initial range. This is the route checked in Lean. The determinant derivation above is a written proof.</p>
+</section>
+<section id="meaning">
+<p class="label">05 &nbsp; / &nbsp; Significance</p>
+<h2>What the number buys us</h2>
+<p>One disagreement proves inequivalence. A long run of agreements usually leaves a question about the next length. Here, reaching the cutoff converts finite evidence into a guarantee for every length. The examples show precisely how early a test can stop in the worst case.</p>
+<table>
+<caption>Maximum delay before the first disagreement</caption>
+<thead><tr><th scope="col">Nonterminals each</th><th scope="col">Can agree through</th><th scope="col">Must differ by<sup>*</sup></th></tr></thead>
+<tbody>
+<tr><td>2</td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>11</td><td>12</td></tr>
+<tr><td>10</td><td>767</td><td>768</td></tr>
+<tr><td>20</td><td>786,431</td><td>786,432</td></tr>
+<tr><td>30</td><td>805,306,367</td><td>805,306,368</td></tr>
+</tbody>
+</table>
+<p class="sub">* For inequivalent pairs. Equivalent pairs agree at every length.</p>
+<p>Each extra nonterminal doubles the worst-case length. This limits tests that inspect an initial sequence of lengths. A symbolic algorithm may reason about many lengths at once, so the theorem gives no matching lower bound on runtime.</p>
+<p>The single letter is essential to this argument. Over two letters, <code>ab</code> and <code>ba</code> have identical lengths. Two languages containing just one of these words each have identical counting series but disagree on both words. The general grammar-equivalence question remains outside this result.</p>
+</section>
+<section id="discovery">
+<p class="label">06 &nbsp; / &nbsp; Discovery with AI</p>
+<h2>From a counterexample to a theorem</h2>
+<p>In the <a href="https://github.com/Spacedust9016/CFG1">CFG1 research repository</a>, we ask when a finite test can settle equality of two unambiguous grammars. We used AI to propose limits, try to break them and translate successful arguments into checkable proofs.</p>
+<p><strong>Astra found the example.</strong> A finite grammar can double a letter repeatedly, reaching 2<sup>n−1</sup> letters. Could that same length suffice when recursion is allowed? Adding one recursive rule to just one grammar pushed the first disagreement to the third block. That raised the target by 50%.</p>
+<p><strong>DeepSeek supplied the matching upper bound.</strong> The key observation was that unambiguity prevents two infinite children in a useful unary split. Counting finite and infinite symbols separately then bounds the degrees of the generating functions.</p>
+<p><strong>Astra formalized both directions.</strong> The stream proof and the explicit grammar family together establish the optimal cutoff. Lean checks derivations against the definitions, and Nanoda independently checks the exported proof. The <a href="https://github.com/Spacedust9016/CFG1/commit/176dd9815173a74731d46698952c0ae17b615fee">original proof commit</a> records what was published.</p>
+<h3>How it relates to earlier research</h3>
+<p><a href="https://doi.org/10.1016/S0019-9958(81)90634-3">Baron and Kuich (1981), Theorem 1</a> used linear systems on grammar components to establish rationality. <a href="https://doi.org/10.1016/0304-3975(84)90092-6">Huynh (1984), Proposition 4.6</a> bounded distinguishing length for general unary grammars by two raised to a polynomial in the input size. <a href="https://lmcs.episciences.org/875/pdf#page=13">Kopczyński, Theorem 3.2</a> gives a comparison window for commutative grammars. <a href="https://arxiv.org/pdf/2008.04667#page=12">Clemente</a> gives an exponentially late missing word using doubling.</p>
+<p>The specific result here is the <em>least possible cutoff</em> under the stated grammar and size conventions. We found no exact match in the sources reviewed. Historical priority remains unconfirmed.</p>
+</section>
+<section id="verify">
+<p class="label">07 &nbsp; / &nbsp; Reproduce the check</p>
+<h2>Check the proof yourself</h2>
+<p>Read <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp.lean#L35"><code>theorem_U</code></a> for both directions, <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/UnarySharp.lean#L41"><code>optimal</code></a> for the least sufficient cutoff and <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/Audit.lean">the audit</a> for the expanded statement and boundary checks.</p>
+<p>With Git, Python 3.9+, elan and the Lean 4.37.0 distribution including Nanoda installed, run the following in a fresh directory.</p>
+<pre><code>git clone https://github.com/Spacedust9016/CFG1.git
+cd CFG1/theorem-u
+python verify.py</code></pre>
+<p>The <a href="https://github.com/Spacedust9016/CFG1/blob/main/theorem-u/verification.log">recorded run</a> replayed six modules. Nanoda checked 2,277 declarations including dependencies, with zero errors. The axiom audit reports <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<a class="btn" href="https://github.com/Spacedust9016/CFG1/tree/main/theorem-u">Browse the Lean project ↗</a>
+</section>
+</article>
+</div>
+</main>
+<footer class="wrap"><a href="./">← All CFG1 results</a><a href="#top">Try the example ↑</a></footer>
+</body>
+</html>
